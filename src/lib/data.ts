@@ -52,3 +52,20 @@ export function model(key: string): Model | undefined {
 }
 
 export const checkedOn = () => new Date(snapshot().checkedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+/** A model's price gap for the sample workload: dearest route over cheapest. */
+export type Spread = { key: string; name: string; routes: number; low: Route; high: Route; times: number };
+
+/**
+ * The widest same-model price gaps, among models with at least `minRoutes` priced routes.
+ * Many routes keep one stale listing from dominating, so the homepage only quotes gaps that hold up.
+ */
+export function spreads(minRoutes = 20): Spread[] {
+  return pricedModels()
+    .map((m) => {
+      const r = routesFor(m.key).filter((x) => x.monthly > 0);
+      return r.length < minRoutes ? null : { key: m.key, name: m.name, routes: r.length, low: r[0], high: r.at(-1)!, times: r.at(-1)!.monthly / r[0].monthly };
+    })
+    .filter((s): s is Spread => s !== null)
+    .sort((a, b) => b.times - a.times);
+}

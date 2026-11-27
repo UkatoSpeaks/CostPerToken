@@ -1,6 +1,10 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Header, Footer, MAIN } from "@/components/site";
+import ModelFinder from "@/components/ModelFinder";
+import { checkedOn, pricedModels, routesFor, spreads } from "@/lib/data";
+import { perM, usd } from "@/lib/format";
+import { iconFor } from "@/lib/makers";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -8,8 +12,8 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
    deal: hero collage, nav nav-centre (dealt nav-cards: no photographs, re-dealt), close close-type, footer footer-dark,
          rhythm space, buttons solid, mark arc, radius sharp, ground sky, pairing funnel, palette cool-grey-cobalt
    moments: liquid-type in #sources (its own statement section)
-   Every price below is from OpenRouter's public API, fetched 27 Nov 2026, run through src/lib/cost.ts for the
-   "Support bot" workload: 300,000 requests a month, 2,000 tokens in, 400 out, 50% of input cached. */
+   The hero, the hook line and the gaps row read today's data (src/lib/data.ts) at build time; the #compare and
+   #sources previews further down are a fixed snapshot of 27 Nov 2026. Workload: the "Support bot" sample. */
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;
 const arrow = (
@@ -18,14 +22,6 @@ const arrow = (
 // Formspree collects the alert sign-ups (Formspree account: CostPerToken alerts).
 const FORM = "https://formspree.io/f/mqpqjvqe";
 
-// DeepSeek V4.1 Flash, the five cheapest of its 39 routes for the workload.
-const flash = [
-  ["DeepInfra", "fp8 · $0.112 in · $0.336 out", "$74.93", "Cheapest"],
-  ["Wafer", "mxfp4 · lowest input, $0.051 · $0.567 out", "$88.74", "+18%"],
-  ["DeepInfra", "Second endpoint · fp8 · $0.140 in · $0.420 out", "$93.66", "+25%"],
-  ["River", "$0.120 in · $0.480 out", "$94.32", "+26%"],
-  ["Relace", "fp4 · $0.120 in · $0.500 out", "$96.90", "+29%"],
-];
 
 // The cheapest route of each model for the workload, sorted by that bill.
 const models = [
@@ -91,6 +87,15 @@ const faq = [
 ];
 
 export default function Home() {
+  // Today's data, read at build time (the daily price refresh rebuilds the page)
+  const gaps = spreads();
+  const top = gaps[0];
+  const live = routesFor(top.key).filter((r) => r.monthly > 0).slice(0, 5);
+  const finder = pricedModels()
+    .map((m) => ({ m, n: routesFor(m.key).length }))
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 400)
+    .map(({ m }) => [m.key, m.name] as [string, string]);
   return (
     <>
       <Header />
@@ -99,37 +104,62 @@ export default function Home() {
         <section className="hero hero--collage" data-enter="" aria-labelledby="hero-h">
           <div className="wrap"><div className="hero-text grid hero__grid">
             <div className="hero__text span-5">
+              <p className="hero__notice"><a className="hero__notice-link" href={`/models/${top.key}`}>Today: {top.name} varies {Math.floor(top.times)}× in price across providers →</a></p>
               <h1 id="hero-h">LLM API prices, ranked by your monthly bill</h1>
               <p className="hero__lead">The cheapest price per token is often not the cheapest bill. CostPerToken ranks every provider of a model by what your traffic would cost each month.</p>
-              <div className="btn-row"><a className="btn btn--primary" href="#alerts">{MAIN}{arrow}</a><a className="btn btn--secondary" href="/calculator">Open the calculator</a></div>
-              <p className="hero__proof">Preview with real OpenRouter prices, checked 27 Nov 2026.</p>
+              <ModelFinder models={finder} />
+              <p className="hero__proof">Prices checked {checkedOn()}. <a className="link" href="/calculator">Or price your own traffic</a></p>
             </div>
-            <div className="hero__art span-6 start-7" role="img" aria-label="DeepSeek V4.1 Flash on five providers, ranked by monthly bill: DeepInfra cheapest at $74.93">
+            <a className="hero__art span-6 start-7" href={`/models/${top.key}`} aria-label={`${top.name} on ${top.routes} providers, ranked by monthly bill: ${top.low.providerName} cheapest at ${usd.format(top.low.monthly)}. Open every route.`}>
               <div className="ly-piece ly-piece--main d-win" aria-hidden="true">
-                <div className="d-win__bar"><span className="d-win__dots"><i /><i /><i /></span><span>Preview · Support bot sample workload</span></div>
+                <div className="d-win__bar"><span className="d-win__dots"><i /><i /><i /></span><span>Live · Support bot sample workload</span></div>
                 <div className="d-win__body">
                   <div className="d-side">
                     <span className="is-on"><i />Models</span><span><i />Alerts</span><span><i />Sources</span>
                     <span className="d-side__label">Workloads</span><span><i />Support bot</span><span><i />Nightly batch</span>
                   </div>
                   <div className="d-main">
-                    <div className="d-main__head"><h4>DeepSeek V4.1 Flash</h4><span className="cpt-sorted">Sorted by monthly bill</span></div>
+                    <div className="d-main__head"><span className="d-title">{top.name}</span><span className="cpt-sorted">Sorted by monthly bill</span></div>
                     <div className="d-rows">
-                      {flash.map(([name, sub, bill, chip], i) => (
-                        <div className="d-row" key={i}><div><b>{name}</b><small>{sub}</small></div><span className="num">{bill}</span><span className={i ? "d-chip d-chip--low" : "d-chip"}>{chip}</span></div>
+                      {live.map((r, i) => (
+                        <div className="d-row" key={i}>
+                          <div><b>{r.providerName}</b><small>{[r.quantization, `${perM(r.input)} in`, `${perM(r.output)} out`].filter(Boolean).join(" · ")}</small></div>
+                          <span className="num">{usd.format(r.monthly)}</span>
+                          <span className={i ? "d-chip d-chip--low" : "d-chip"}>{i ? `+${Math.round((r.monthly / live[0].monthly - 1) * 100)}%` : "Cheapest"}</span>
+                        </div>
                       ))}
                     </div>
                   </div>
                 </div>
               </div>
               <div className="ly-piece ly-piece--note d-card" aria-hidden="true">
-                <div className="d-card__row"><h5>Support bot</h5><span className="d-chip">Ranked</span></div>
+                <div className="d-card__row"><span className="d-title-sm">Support bot</span><span className="d-chip">Ranked</span></div>
                 <div className="d-note__line"><i>1</i><span><b>300,000</b> requests a month</span></div>
                 <div className="d-note__line"><i>2</i><span><b>2,000</b> in, <b>400</b> out, half cached</span></div>
-                <div className="d-note__line"><i>3</i><span>39 routes from <b>$74.93</b> to $1,179.00</span></div>
+                <div className="d-note__line"><i>3</i><span>{top.routes} routes from <b>{usd.format(top.low.monthly)}</b> to {usd.format(top.high.monthly)}</span></div>
               </div>
-            </div>
+            </a>
           </div></div>
+        </section>
+
+        <section className="section gaps" id="gaps" aria-labelledby="gaps-h">
+          <div className="wrap">
+            <div className="grid grid--top">
+              <h2 id="gaps-h" className="span-5">Biggest price gaps today</h2>
+              <p className="span-6 start-7">Same model, same workload, a different provider. Each card is today&rsquo;s cheapest and dearest monthly bill for the sample support bot. Open one to see every route.</p>
+            </div>
+            {/* one card per model family, so the row shows the breadth of models, not four DeepSeek builds */}
+            <div className="gaps__grid">
+              {gaps.filter((g, i) => gaps.findIndex((x) => x.key.split("-")[0] === g.key.split("-")[0]) === i).slice(0, 4).map((g) => (
+                <a className="gap-card" href={`/models/${g.key}`} key={g.key}>
+                  <span className="gap-card__head"><img className="ml__icon" src={iconFor(g.key)} alt="" width="20" height="20" loading="lazy" /><b>{g.name}</b></span>
+                  <span className="gap-card__times">{g.times.toFixed(1)}×</span>
+                  <span className="gap-card__range">{usd.format(g.low.monthly)} to {usd.format(g.high.monthly)} a month</span>
+                  <span className="gap-card__meta">{g.routes} providers · cheapest: {g.low.providerName}</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="section" id="compare" aria-labelledby="compare-h">
