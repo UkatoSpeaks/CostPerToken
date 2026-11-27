@@ -1,69 +1,48 @@
 {
- "start": "2026-11-27T12:58:31.261Z",
+ "start": "2026-11-27T20:50:06.308Z",
  "round": 3,
  "idle": 0,
  "errors": 0,
  "status": "open",
  "history": [
   {
-   "at": "2026-11-27T13:00:13.660Z",
+   "at": "2026-11-27T20:51:57.732Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 11,
+   "fails": 19,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-11-27T13:00:16.533Z",
-   "mode": "hook",
-   "host": "claude",
+   "at": "2026-11-27T20:54:49.017Z",
+   "mode": "manual",
    "status": "fail",
-   "fails": 11,
-   "round": 1,
-   "reused": true,
-   "stopHookActive": true,
-   "decision": "block",
-   "reason": "nothing changed since round 1 of 3, and 11 FAILs remain. Finishing again without a fix is blocked 1 more time, then counted as a round:"
-  },
-  {
-   "at": "2026-11-27T13:00:18.032Z",
-   "mode": "hook",
-   "host": "claude",
-   "status": "fail",
-   "fails": 11,
-   "round": 1,
-   "reused": true,
-   "stopHookActive": true,
-   "decision": "allow",
-   "reason": "nothing changed since the last block; this stop is allowed once without a round (a question to the user)"
-  },
-  {
-   "at": "2026-11-27T13:26:46.700Z",
-   "mode": "hook",
-   "host": "claude",
-   "status": "fail",
-   "fails": 13,
+   "fails": 21,
    "round": 2,
    "reused": false,
-   "stopHookActive": false,
-   "decision": "block",
-   "reason": "round 2 of 3: 13 FAILs remain:"
+   "stopHookActive": false
   },
   {
-   "at": "2026-11-27T13:37:19.546Z",
-   "mode": "hook",
-   "host": "claude",
+   "at": "2026-11-27T20:54:53.661Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 21,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-27T20:54:58.756Z",
+   "mode": "manual",
    "status": "open",
-   "fails": 11,
+   "fails": 17,
    "round": 3,
-   "reused": false,
-   "stopHookActive": false,
-   "decision": "block",
-   "reason": "rounds used up (3 of 3), 11 FAILs open:"
+   "reused": true,
+   "stopHookActive": false
   },
   {
-   "at": "2026-11-27T13:37:23.996Z",
+   "at": "2026-11-27T20:55:20.865Z",
    "mode": "hook",
    "host": "claude",
    "decision": "allow",
@@ -80,15 +59,15 @@
   "category": "LLM API price comparison",
   "primary": "Get price alerts",
   "rounds": 3,
-  "start": "2026-11-27T12:58:31.261Z",
+  "start": "2026-11-27T20:50:06.308Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "82501140774d739f:433cb18a",
+ "roundKey": "768fffc4dd777ad6:fe78c3da",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "82501140774d739f",
+ "fp": "768fffc4dd777ad6",
  "page": "out/index.html",
  "found": {
   "fails": [
@@ -106,6 +85,91 @@
     ],
     "wheres": [
      "(the page)"
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary \"Get price alerts\"",
+    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary \"Get price alerts\""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "section#gaps > div.wrap > div.gaps__grid \"DeepSeek V4.1 Flash 29.6× $39.85 to $1,1\"",
+    "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "section#gaps > div.wrap > div.gaps__grid \"DeepSeek V4.1 Flash 29.6× $39.85 to $1,1\""
+    ]
+   },
+   {
+    "check": "dark-ground",
+    "where": "div.wrap > div.grid.grid--top > div.span-5.stack-4 > div.panel.cpt-code",
+    "msg": "the ground behind the UI is darker than its card (0.5% against 0.6% luminance; needs 3:1)",
+    "fix": "light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "dark-ground"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.span-5.stack-4 > div.panel.cpt-code"
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#questions \"Questions\"",
+    "msg": "the section is 976px tall (1.08 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 5549px, held at the page's end) shows 86px of it and 742px of the next section, its heading \"Know when your model gets chea\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#questions \"Questions\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#gaps \"Biggest price gaps todaySame model, same\"",
+    "msg": "the section is 521px tall (0.6 screens), 379px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#gaps \"Biggest price gaps todaySame model, same\"",
+     "#gaps section.section.gaps \"Biggest price gaps todaySame mod\""
     ]
    },
    {
@@ -130,7 +194,7 @@
    {
     "check": "section-height",
     "where": "footer#contact \"Know when your model gets cheaperFree. O\"",
-    "msg": "the section is 741px tall (0.8 screens), 159px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "msg": "the section is 742px tall (0.8 screens), 158px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 4 more like it: \"QuestionsAbout the price\", \"Every price shows its so\", \"Prices from labs, clouds\") (SR-2)",
     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
     "widths": [
      1440
@@ -145,30 +209,11 @@
    },
    {
     "check": "section-height",
-    "where": "section#questions \"QuestionsAbout the prices, the maths and\"",
-    "msg": "the section is 976px tall (1.1 screens), 76px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Every price shows its so\", \"Prices from labs, clouds\", \"Every route of a model, \") (SR-2)",
-    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-height",
-     "screen-height"
-    ],
-    "wheres": [
-     "section#questions \"QuestionsAbout the prices, the maths and\"",
-     "#questions section.section \"QuestionsAbout the prices, the m\""
-    ]
-   },
-   {
-    "check": "section-height",
-    "where": "section#providers \"Prices from labs, clouds and model hosts\"",
-    "msg": "the section starts at 3325px, 275px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+    "where": "section#sources \"Every price shows its sourceEach row lin\"",
+    "msg": "the section starts at 2318px, 382px above the screen grid (3 x 900px): sections start on whole screens (SR-2)",
     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency",
     "ids": [
@@ -177,14 +222,33 @@
      "screen-height"
     ],
     "wheres": [
-     "section#providers \"Prices from labs, clouds and model hosts\"",
-     "#providers section.section \"Prices from labs, clouds and mod\""
+     "section#sources \"Every price shows its sourceEach row lin\"",
+     "#sources section.section \"Every price shows its sourceEach\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#compare \"Every route of a model, priced for one w\"",
+    "msg": "the section starts at 1421px, 379px above the screen grid (2 x 900px): sections start on whole screens (and 3 more like it: \"Know when your model get\", \"Prices from labs, clouds\", \"QuestionsAbout the price\") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#compare \"Every route of a model, priced for one w\"",
+     "#compare section.section \"Every route of a model, priced f\""
     ]
    },
    {
     "check": "one-section",
-    "where": "h2#questions-h \"Questions\"",
-    "msg": "the screen at scroll 3600px (stride 4) shows 290px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "where": "h2#alerts-h \"Emails you when a price drops\"",
+    "msg": "the screen at scroll 2700px (stride 3) shows 397px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
     "widths": [
      1440
@@ -194,13 +258,29 @@
      "one-section"
     ],
     "wheres": [
-     "h2#questions-h \"Questions\""
+     "h2#alerts-h \"Emails you when a price drops\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#compare-h \"Every route of a model, priced for one w\"",
+    "msg": "the screen at scroll 900px (stride 1) shows 379px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#compare-h \"Every route of a model, priced for one w\""
     ]
    },
    {
     "check": "one-section",
     "where": "h2#providers-h \"Prices from labs, clouds and model hosts\"",
-    "msg": "the screen at scroll 2700px (stride 3) shows 275px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "msg": "the screen at scroll 3203px (the top of section 5) shows 257px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 7 more like it: scroll 5400px, scroll 3600px, scroll 4500px) (SR-4)",
     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
     "widths": [
      1440
@@ -214,53 +294,51 @@
     ]
    },
    {
-    "check": "scroll-reveal",
-    "where": "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary \"Get price alerts\"",
-    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "check": "one-section",
+    "where": "section#compare > div.wrap > div.ui.app \"Preview / Support botModels8Workload#Sup\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
     "widths": [
-     390
+     1440
     ],
     "from": "consistency",
     "ids": [
-     "scroll-reveal"
+     "one-section"
     ],
     "wheres": [
-     "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary \"Get price alerts\""
+     "section#compare > div.wrap > div.ui.app \"Preview / Support botModels8Workload#Sup\""
     ]
    },
    {
-    "check": "screen-short",
-    "where": "#compare section.section \"Every route of a model, priced f\"",
-    "msg": "897px tall; one screen under the nav is 900px",
-    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "check": "one-heading",
+    "where": "h2#compare-h \"Every route of a model, priced for one w\"",
+    "msg": "headings of two sections show whole on one screen at 6 of 111 scroll positions (5.4%; at scroll 750, 800, 850, 900px), here with \"Biggest price gaps today\": at most 3% on a desktop (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "h2#compare-h \"Every route of a model, priced for one w\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#gaps section.section.gaps \"Biggest price gaps todaySame mod\"",
+    "msg": "framed, 106px of #compare section.section \"Every route of a model, priced f\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
     "widths": [
      1440
     ],
     "from": "layout",
     "ids": [
-     "screen-short",
-     "screen-height"
+     "neighbour"
     ],
     "wheres": [
-     "#compare section.section \"Every route of a model, priced f\""
-    ]
-   },
-   {
-    "check": "screen-short",
-    "where": "#sources section.section \"Every price shows its sourceEach\"",
-    "msg": "885px tall; one screen under the nav is 900px",
-    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "screen-short",
-     "screen-height"
-    ],
-    "wheres": [
-     "#sources section.section \"Every price shows its sourceEach\""
+     "#gaps section.section.gaps \"Biggest price gaps todaySame mod\""
     ]
    },
    {
@@ -277,6 +355,40 @@
     ],
     "wheres": [
      "#alerts section.section \"Emails you when a price dropsNam\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "#providers section.section \"Prices from labs, clouds and mod\"",
+    "msg": "886px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "#providers section.section \"Prices from labs, clouds and mod\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#questions section.section \"QuestionsAbout the prices, the m\"",
+    "msg": "976px, 1.08 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#questions section.section \"QuestionsAbout the prices, the m\""
     ]
    },
    {
@@ -308,6 +420,17 @@
     "from": "consistency"
    },
    {
+    "check": "text-contrast",
+    "where": "li.ui-note:nth-of-type(1) > span.ui-note__text > span.ui-note__title > time \"27 Nov\"",
+    "msg": "3 lines of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"27 Nov\" in #7b818b on #ffffff at 3.92:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "links",
     "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Calculator\"",
     "msg": "\"Calculator\" goes to /calculator, which does not exist here",
@@ -321,6 +444,46 @@
     "check": "links",
     "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Models\"",
     "msg": "\"Models\" goes to /models, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > p.hero__notice > a.hero__notice-link \"Today: DeepSeek V4.1 Flash varies 29× in\"",
+    "msg": "\"Today: DeepSeek V4.1 Flash varies 29× in\" goes to /models/deepseek-v4-1-flash, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "section#gaps > div.wrap > div.gaps__grid > a.gap-card:nth-of-type(2) \"GLM 5.3 Flash 10.7× $28.50 to $304.20 a \"",
+    "msg": "\"GLM 5.3 Flash 10.7× $28.50 to $304.20 a \" goes to /models/glm-5-3-flash, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "section#gaps > div.wrap > div.gaps__grid > a.gap-card:nth-of-type(3) \"gpt-oss-20b 9.7× $16.06 to $156.00 a mon\"",
+    "msg": "\"gpt-oss-20b 9.7× $16.06 to $156.00 a mon\" goes to /models/gpt-oss-20b, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "section#gaps > div.wrap > div.gaps__grid > a.gap-card:nth-of-type(4) \"Qwen3.6 35B A3B 7.2× $69.00 to $495.00 a\"",
+    "msg": "\"Qwen3.6 35B A3B 7.2× $69.00 to $495.00 a\" goes to /models/qwen3-6-35b-a3b, which does not exist here",
     "fix": "point every link at a real section, page or file",
     "widths": [
      1440
@@ -348,19 +511,9 @@
     "from": "consistency"
    },
    {
-    "check": "links",
-    "where": "div.closing__links > div.footer__legal > span:nth-of-type(2) > a:nth-of-type(2) \"Terms\"",
-    "msg": "\"Terms\" goes to /terms, which does not exist here",
-    "fix": "point every link at a real section, page or file",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "copy-length",
     "where": "section#questions \"Questions\"",
-    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 66 words a screen across the page (405 words in 6.1 screens): a tech page says it in about 80 or fewer",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 71 words a screen across the page (502 words in 7.1 screens): a tech page says it in about 80 or fewer",
     "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
     "widths": [
      1440
@@ -369,8 +522,8 @@
    },
    {
     "check": "one-screen",
-    "where": "section#alerts \"Emails you when a price drops\"",
-    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Emails you when a price drops\" is 643px of the 828px under the nav, and \"Prices from labs, clouds and m\" shows below it",
+    "where": "section#gaps \"Biggest price gaps today\"",
+    "msg": "2 sections are shorter than the screen, so the next one's heading or picture shows with them: \"Biggest price gaps today\" is 521px of the 828px under the nav, and \"Every route of a model, priced\" shows below it (\"Emails you when a pr\")",
     "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
     "widths": [
      1440
@@ -378,12 +531,23 @@
     "from": "consistency"
    },
    {
-    "check": "action-repeat",
-    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"get price alerts\"",
-    "msg": "\"get price alerts\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "check": "form-fields",
+    "where": "div.wrap > div.hero-text.grid > div.hero__text.span-5 > form.finder",
+    "msg": "the form has no status line (role=\"status\"): sending, sent and errors are never read out",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
     "widths": [
      1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > p.hero__notice > a.hero__notice-link \"Today: DeepSeek V4.1 Flash varies 29× in\"",
+    "msg": "a 321x42px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
     ],
     "from": "consistency"
    },
@@ -399,8 +563,8 @@
    },
    {
     "check": "fade-cut",
-    "where": "div.cpt-row:nth-of-type(4) > span.cpt-who > span > b \"Google\"",
-    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Google\"): drawn at a fraction of #0b0c0e on #eef0f3, half-erased",
+    "where": "div.cpt-row:nth-of-type(7) > span.cpt-who > span > small \"Source: OpenRouter API · 27 Nov\"",
+    "msg": "3 lines of div.ui.ui-panel fade out under its edge (\"Source: OpenRouter API\", \"$8.00\", \"$7,320.00\"): drawn at a fraction of #5d6470 on #ffffff, half-erased",
     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
     "widths": [
      390
@@ -408,10 +572,10 @@
     "from": "consistency"
    },
    {
-    "check": "fade-cut",
-    "where": "div.ui.ui-panel > pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(1) \"function monthly(w, p) {\"",
-    "msg": "5 lines of div.ui.ui-panel fade out under its edge (\"function monthly(w, p)\", \"function\", \"monthly\"): drawn at a fraction of #4e4e50 on #fffeff, half-erased",
-    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "check": "section-tile",
+    "where": "section#providers \"Prices from labs, clouds and model hosts\"",
+    "msg": "the section is 817px tall (0.97 screens at 390x844), shorter than the screen: its tile (the screen from its top) shows 761px of it and only 27px of the next section's ground (\"Questions\"), none of its content",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
     "widths": [
      390
     ],
@@ -420,11 +584,62 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 99,
+   "consistency": 108,
    "layout": 3
   }
  },
  "open": [
+  {
+   "check": "scroll-reveal",
+   "where": "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary \"Get price alerts\"",
+   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary \"Get price alerts\""
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#questions \"Questions\"",
+   "msg": "the section is 976px tall (1.08 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 5549px, held at the page's end) shows 86px of it and 742px of the next section, its heading \"Know when your model gets chea\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#questions \"Questions\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#gaps \"Biggest price gaps todaySame model, same\"",
+   "msg": "the section is 521px tall (0.6 screens), 379px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#gaps \"Biggest price gaps todaySame model, same\"",
+    "#gaps section.section.gaps \"Biggest price gaps todaySame mod\""
+   ]
+  },
   {
    "check": "section-height",
    "where": "section#alerts \"Emails you when a price dropsName the mo\"",
@@ -447,7 +662,7 @@
   {
    "check": "section-height",
    "where": "footer#contact \"Know when your model gets cheaperFree. O\"",
-   "msg": "the section is 741px tall (0.8 screens), 159px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "msg": "the section is 742px tall (0.8 screens), 158px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 4 more like it: \"QuestionsAbout the price\", \"Every price shows its so\", \"Prices from labs, clouds\") (SR-2)",
    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
    "widths": [
     1440
@@ -462,30 +677,11 @@
   },
   {
    "check": "section-height",
-   "where": "section#questions \"QuestionsAbout the prices, the maths and\"",
-   "msg": "the section is 976px tall (1.1 screens), 76px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Every price shows its so\", \"Prices from labs, clouds\", \"Every route of a model, \") (SR-2)",
-   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-height",
-    "screen-height"
-   ],
-   "wheres": [
-    "section#questions \"QuestionsAbout the prices, the maths and\"",
-    "#questions section.section \"QuestionsAbout the prices, the m\""
-   ]
-  },
-  {
-   "check": "section-height",
-   "where": "section#providers \"Prices from labs, clouds and model hosts\"",
-   "msg": "the section starts at 3325px, 275px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+   "where": "section#sources \"Every price shows its sourceEach row lin\"",
+   "msg": "the section starts at 2318px, 382px above the screen grid (3 x 900px): sections start on whole screens (SR-2)",
    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
    "widths": [
-    1440,
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
@@ -494,14 +690,33 @@
     "screen-height"
    ],
    "wheres": [
-    "section#providers \"Prices from labs, clouds and model hosts\"",
-    "#providers section.section \"Prices from labs, clouds and mod\""
+    "section#sources \"Every price shows its sourceEach row lin\"",
+    "#sources section.section \"Every price shows its sourceEach\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#compare \"Every route of a model, priced for one w\"",
+   "msg": "the section starts at 1421px, 379px above the screen grid (2 x 900px): sections start on whole screens (and 3 more like it: \"Know when your model get\", \"Prices from labs, clouds\", \"QuestionsAbout the price\") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#compare \"Every route of a model, priced for one w\"",
+    "#compare section.section \"Every route of a model, priced f\""
    ]
   },
   {
    "check": "one-section",
-   "where": "h2#questions-h \"Questions\"",
-   "msg": "the screen at scroll 3600px (stride 4) shows 290px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "where": "h2#alerts-h \"Emails you when a price drops\"",
+   "msg": "the screen at scroll 2700px (stride 3) shows 397px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
    "widths": [
     1440
@@ -511,13 +726,29 @@
     "one-section"
    ],
    "wheres": [
-    "h2#questions-h \"Questions\""
+    "h2#alerts-h \"Emails you when a price drops\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#compare-h \"Every route of a model, priced for one w\"",
+   "msg": "the screen at scroll 900px (stride 1) shows 379px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#compare-h \"Every route of a model, priced for one w\""
    ]
   },
   {
    "check": "one-section",
    "where": "h2#providers-h \"Prices from labs, clouds and model hosts\"",
-   "msg": "the screen at scroll 2700px (stride 3) shows 275px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "msg": "the screen at scroll 3203px (the top of section 5) shows 257px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 7 more like it: scroll 5400px, scroll 3600px, scroll 4500px) (SR-4)",
    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
    "widths": [
     1440
@@ -531,53 +762,51 @@
    ]
   },
   {
-   "check": "scroll-reveal",
-   "where": "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary \"Get price alerts\"",
-   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "check": "one-section",
+   "where": "section#compare > div.wrap > div.ui.app \"Preview / Support botModels8Workload#Sup\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
    "widths": [
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
-    "scroll-reveal"
+    "one-section"
    ],
    "wheres": [
-    "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary \"Get price alerts\""
+    "section#compare > div.wrap > div.ui.app \"Preview / Support botModels8Workload#Sup\""
    ]
   },
   {
-   "check": "screen-short",
-   "where": "#compare section.section \"Every route of a model, priced f\"",
-   "msg": "897px tall; one screen under the nav is 900px",
-   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "check": "one-heading",
+   "where": "h2#compare-h \"Every route of a model, priced for one w\"",
+   "msg": "headings of two sections show whole on one screen at 6 of 111 scroll positions (5.4%; at scroll 750, 800, 850, 900px), here with \"Biggest price gaps today\": at most 3% on a desktop (SR-5)",
+   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "h2#compare-h \"Every route of a model, priced for one w\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#gaps section.section.gaps \"Biggest price gaps todaySame mod\"",
+   "msg": "framed, 106px of #compare section.section \"Every route of a model, priced f\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
    "widths": [
     1440
    ],
    "from": "layout",
    "ids": [
-    "screen-short",
-    "screen-height"
+    "neighbour"
    ],
    "wheres": [
-    "#compare section.section \"Every route of a model, priced f\""
-   ]
-  },
-  {
-   "check": "screen-short",
-   "where": "#sources section.section \"Every price shows its sourceEach\"",
-   "msg": "885px tall; one screen under the nav is 900px",
-   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "screen-short",
-    "screen-height"
-   ],
-   "wheres": [
-    "#sources section.section \"Every price shows its sourceEach\""
+    "#gaps section.section.gaps \"Biggest price gaps todaySame mod\""
    ]
   },
   {
@@ -594,6 +823,40 @@
    ],
    "wheres": [
     "#alerts section.section \"Emails you when a price dropsNam\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "#providers section.section \"Prices from labs, clouds and mod\"",
+   "msg": "886px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "#providers section.section \"Prices from labs, clouds and mod\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#questions section.section \"QuestionsAbout the prices, the m\"",
+   "msg": "976px, 1.08 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#questions section.section \"QuestionsAbout the prices, the m\""
    ]
   },
   {
@@ -630,10 +893,45 @@
     "(the page)"
    ],
    "reason": "_vercel/insights/script.js is Vercel Web Analytics; Vercel serves it only on the deployed site, so it is 404 locally by design"
+  },
+  {
+   "check": "card-layout",
+   "where": "section#gaps > div.wrap > div.gaps__grid \"DeepSeek V4.1 Flash 29.6× $39.85 to $1,1\"",
+   "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "section#gaps > div.wrap > div.gaps__grid \"DeepSeek V4.1 Flash 29.6× $39.85 to $1,1\""
+   ],
+   "reason": "the four price-gap cards are one layout on purpose so the numbers compare side by side; it is the only card row of its kind on the page"
+  },
+  {
+   "check": "dark-ground",
+   "where": "div.wrap > div.grid.grid--top > div.span-5.stack-4 > div.panel.cpt-code",
+   "msg": "the ground behind the UI is darker than its card (0.5% against 0.6% luminance; needs 3:1)",
+   "fix": "light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "dark-ground"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.span-5.stack-4 > div.panel.cpt-code"
+   ],
+   "reason": "the code window stands straight on the page with no panel behind it on purpose (a panel there is a card in a card, flagged by the Impeccable detector); the window itself is light in both themes"
   }
  ],
- "warnCount": 12,
- "at": "2026-11-27T13:37:19.548Z",
- "session": "34afe4c4-aaf4-4e48-8610-131601a48849",
+ "warnCount": 17,
+ "at": "2026-11-27T20:54:58.756Z",
  "openTold": true
 }

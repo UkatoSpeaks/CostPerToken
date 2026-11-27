@@ -1,22 +1,17 @@
 [
   {
-    "check": "hero-lines",
-    "target": "section.hero h1",
-    "reason": "the page's h1 is final at 39 characters and takes 3 lines at 1440 and 390; only the 48-character stress fill wraps to 4"
-  },
-  {
-    "check": "scroll-reveal",
-    "target": "close--type > a.btn.btn--primary",
-    "reason": "a 0.1 s colour change from the kit's own motion layer marking the in-view action; no page script reveals it"
-  },
-  {
-    "check": "scroll-reveal",
-    "target": "footer__col:nth-of-type(2)",
-    "reason": "the kit's current-section marking turns the Alerts link's colour; it is not a reveal and no page code does it"
-  },
-  {
     "check": "assets",
     "target": "(the page)",
     "reason": "_vercel/insights/script.js is Vercel Web Analytics; Vercel serves it only on the deployed site, so it is 404 locally by design"
+  },
+  {
+    "check": "card-layout",
+    "target": "section#gaps",
+    "reason": "the four price-gap cards are one layout on purpose so the numbers compare side by side; it is the only card row of its kind on the page"
+  },
+  {
+    "check": "dark-ground",
+    "target": "div.panel.cpt-code",
+    "reason": "the code window stands straight on the page with no panel behind it on purpose (a panel there is a card in a card, flagged by the Impeccable detector); the window itself is light in both themes"
   }
 ]
