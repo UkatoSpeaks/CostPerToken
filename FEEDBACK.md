@@ -11,6 +11,7 @@ Roles only, no names: this repo is public.
 | 2026-11-28 | LinkedIn comment | AI video specialist and content creator (20K+ Instagram) | The $64.80 vs $1,179 gap is what they'll remember; input price alone is a poor guide once output and caching count. Plans to run their own support workload through it before renewing an API provider. | The core insight (bill, not rate) lands with non-developers who pay for AI. There is intent to use the calculator at renewal time, so a "compare before you renew" message may work. |
 | 2026-11-28 | Reddit comment, r/indiehackersindia | Account promoting a marketing tool (ParseStream), likely self-promotion | "Your tool's value is definitely clear." For the first 100 users: niche subreddits, relevant Discords, one-on-one outreach to early adopters. | Weak signal: probably a promo comment. The channel advice (niche Discords, 1:1 outreach) matches the LinkedIn experience, so it is worth testing. |
 | 2026-11-28 | Reddit comment | Developer (skeptical) | "Doesn't OpenRouter already have a sort by price? What does this solve?" | The first question informed developers ask is how we differ from OpenRouter. Our answer (ranked by the bill, not the token price; direct providers beyond OpenRouter; batch and cache) is not on the homepage, so people have to ask. |
+| 2026-11-28 | Reddit reply | Developer (same skeptic) | Our reply "makes no sense": OpenRouter pricing equals going direct minus a ~5% markup; "try to reply normally instead of offloading everything to Claude." | Right for closed models (Claude, GPT): OpenRouter price is about the same as direct plus a small fee, so do not claim a big saving there. The real value is open models hosted by many companies (DeepSeek V4.1 Flash about $40 to $1,179 across 51 hosts). Long, polished replies read as AI-written and cost trust; reply short and in our own voice. |
 
 ## Traffic
 
@@ -24,6 +25,8 @@ Roles only, no names: this repo is public.
 - **The audience is wider than developers.** Both commenters are in AI marketing or content, not engineering, yet they pay for AI APIs.
 - **The use moment is renewal or switching.** People will check before committing to a provider.
 - **"Why not just OpenRouter?" is the first objection from developers.** Expect it everywhere; answer it before they ask.
+- **Lead with open models, not Claude or GPT.** For closed models the providers charge about the same; the big gaps are on open models (DeepSeek, GLM, Llama) hosted by many companies.
+- **Keep replies short and personal.** Long polished answers get called out as AI-written.
 
 ## Ideas from feedback
 
