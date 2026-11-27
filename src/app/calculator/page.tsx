@@ -5,6 +5,8 @@ import Calculator from "./Calculator";
 export const metadata: Metadata = {
   title: "LLM API cost calculator: every provider ranked by your monthly bill | CostPerToken",
   description: "Enter your requests, tokens and cache hit rate. See what each provider of a model would charge you a month, cheapest first, with the source of every price.",
+  alternates: { canonical: "/calculator" },
+  openGraph: { title: "LLM API cost calculator | CostPerToken", description: "Every provider of a model, ranked by what your traffic would cost each month.", url: "/calculator", images: ["/share.jpg"] },
 };
 
 export default function CalculatorPage() {

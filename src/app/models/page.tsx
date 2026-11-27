@@ -8,6 +8,8 @@ import { iconFor, makerOf } from "@/lib/makers";
 export const metadata: Metadata = {
   title: "All LLM API prices: every model, every provider | CostPerToken",
   description: "Token prices for every AI model we track, each with its cheapest provider, input and output price per 1M tokens, context window and a sample monthly bill.",
+  alternates: { canonical: "/models" },
+  openGraph: { title: "Every LLM API price | CostPerToken", url: "/models", images: ["/share.jpg"] },
 };
 
 export default function ModelsPage() {

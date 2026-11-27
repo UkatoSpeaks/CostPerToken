@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+/** The site's public address. Change this one line when a custom domain is added. */
+export const SITE = "https://costpertoken.vercel.app";
 export const MAIN = "Get price alerts";
 /** Public contact for data requests, as the owner chose (also where Formspree sends sign-ups). */
 export const CONTACT = "chaudharyanurag801@gmail.com";

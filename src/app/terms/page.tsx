@@ -5,6 +5,7 @@ import { CONTACT } from "@/components/site";
 export const metadata: Metadata = {
   title: "Terms | CostPerToken",
   description: "The terms for using CostPerToken: prices are for comparison, may be out of date, and the provider's own price always wins.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function Terms() {

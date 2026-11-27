@@ -16,9 +16,12 @@ export async function generateMetadata({ params }: PageProps<"/models/[key]">): 
   const cheapest = routes[0];
   const minIn = Math.min(...routes.map((r) => r.input!));
   const minOut = Math.min(...routes.map((r) => r.output!));
+  const title = `${m.name} API pricing: ${routes.length} provider${routes.length > 1 ? "s" : ""} compared | CostPerToken`;
+  const description = `${m.name} costs from ${perM(minIn)} input and ${perM(minOut)} output per 1M tokens. Cheapest route for a sample chat workload: ${cheapest.providerName}, ${usd.format(cheapest.monthly)} a month. Every price with its source.`;
   return {
-    title: `${m.name} API pricing: ${routes.length} provider${routes.length > 1 ? "s" : ""} compared | CostPerToken`,
-    description: `${m.name} costs from ${perM(minIn)} input and ${perM(minOut)} output per 1M tokens. Cheapest route for a sample chat workload: ${cheapest.providerName}, ${usd.format(cheapest.monthly)} a month. Every price with its source.`,
+    title, description,
+    alternates: { canonical: `/models/${key}` },
+    openGraph: { title, description, url: `/models/${key}`, images: ["/share.jpg"] },
   };
 }
 

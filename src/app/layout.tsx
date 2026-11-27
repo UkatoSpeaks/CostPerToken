@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE } from "@/components/site";
 
 const title = "CostPerToken: LLM API price comparison for developers";
 const description =
   "See what every provider charges for the same model, ranked by the monthly bill for your own traffic, with a source link on each price.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title,
   description,
   icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
-  openGraph: { type: "website", title, description: "Every provider of a model, ranked by your monthly bill.", images: ["/share.jpg"] },
+  openGraph: { type: "website", siteName: "CostPerToken", title, description: "Every provider of a model, ranked by your monthly bill.", images: [{ url: "/share.jpg", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image" },
   other: { "site-kind": "software", "page-type": "software" },
-  // canonical: add once the domain is live
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#eef0f3" };

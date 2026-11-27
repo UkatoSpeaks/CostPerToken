@@ -5,6 +5,7 @@ import { CONTACT } from "@/components/site";
 export const metadata: Metadata = {
   title: "Privacy | CostPerToken",
   description: "What CostPerToken collects (an email address if you sign up for price alerts, and anonymous page views) and how to have it deleted.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function Privacy() {

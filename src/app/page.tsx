@@ -1,5 +1,8 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import { Header, Footer, MAIN } from "@/components/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /* type: software
    deal: hero collage, nav nav-centre (dealt nav-cards: no photographs, re-dealt), close close-type, footer footer-dark,
