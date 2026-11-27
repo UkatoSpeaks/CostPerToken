@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 /** The site's public address. Change this one line when a custom domain is added. */
 export const SITE = "https://costpertoken.vercel.app";
@@ -27,7 +28,7 @@ export function Header({ current }: { current?: string }) {
             </div>
           ))}
         </nav>
-        <div className="nav__actions"><a className="btn btn--primary" href="/#alerts">{MAIN}</a></div>
+        <div className="nav__actions"><ThemeToggle /><a className="btn btn--primary" href="/#alerts">{MAIN}</a></div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
         </button>

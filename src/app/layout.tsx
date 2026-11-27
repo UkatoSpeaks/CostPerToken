@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   other: { "site-kind": "software", "page-type": "software" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#eef0f3" };
+export const viewport: Viewport = {
+  width: "device-width", initialScale: 1, viewportFit: "cover",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#eef0f3" }, { media: "(prefers-color-scheme: dark)", color: "#0f1115" }],
+};
 
 const kitCss = ["system.css", "ui/cards.css", "motion/motion.css", "backgrounds/backgrounds.css", "layout/layout.css", "icons/icon.css", "layout/demo.css", "ui/base.css", "ui/window/fragment.css", "ui/notify/fragment.css", "diagrams/diagram.css"];
 const kitJs = ["system.js", "motion/motion.js", "layout/layout.js", "diagrams/mount.js"];
@@ -45,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   --ly-scale: 0.98;
 }`}</style>
         <link rel="stylesheet" href="/page.css" />
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.documentElement.dataset.tone=t}catch(e){}" }} />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)" }} />
         <script src="/assets/backgrounds/backgrounds.js" />
         <link rel="modulepreload" href="/assets/moments/moments.js" />
