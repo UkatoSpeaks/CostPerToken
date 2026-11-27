@@ -341,3 +341,5 @@ a.hero__art:hover .ly-piece--main { transform: translateY(-2px); }
 .ly-piece--main .d-row small { color: #5d6470; }
 @media (max-width: 639px) { .finder__row input { flex: none; } }
 .d-card .d-title-sm { font: 600 14px/1.3 var(--font-text); }
+/* phones: the live window shrinks into what the hook and the finder leave of the first screen */
+@media (max-width: 639px) { a.hero__art { min-height: 0 !important; } }
