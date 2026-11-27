@@ -10,6 +10,7 @@ Roles only, no names: this repo is public.
 | 2026-11-28 | LinkedIn comment | GTM and user acquisition consultant for AI tools and SaaS | "18x for same model?? That's crazy." Put that number at the top of the homepage; share the 51-provider breakdown on r/LocalLLaMA. | The price spread is the hook that stops people. Lead with it on the homepage. An expert in acquisition independently recommends r/LocalLLaMA. |
 | 2026-11-28 | LinkedIn comment | AI video specialist and content creator (20K+ Instagram) | The $64.80 vs $1,179 gap is what they'll remember; input price alone is a poor guide once output and caching count. Plans to run their own support workload through it before renewing an API provider. | The core insight (bill, not rate) lands with non-developers who pay for AI. There is intent to use the calculator at renewal time, so a "compare before you renew" message may work. |
 | 2026-11-28 | Reddit comment, r/indiehackersindia | Account promoting a marketing tool (ParseStream), likely self-promotion | "Your tool's value is definitely clear." For the first 100 users: niche subreddits, relevant Discords, one-on-one outreach to early adopters. | Weak signal: probably a promo comment. The channel advice (niche Discords, 1:1 outreach) matches the LinkedIn experience, so it is worth testing. |
+| 2026-11-28 | Reddit comment | Developer (skeptical) | "Doesn't OpenRouter already have a sort by price? What does this solve?" | The first question informed developers ask is how we differ from OpenRouter. Our answer (ranked by the bill, not the token price; direct providers beyond OpenRouter; batch and cache) is not on the homepage, so people have to ask. |
 
 ## Traffic
 
@@ -22,12 +23,14 @@ Roles only, no names: this repo is public.
 - **The spread is the hook.** Both comments quote the same-model price gap (18×, $64.80 vs $1,179). It is the most memorable fact we have.
 - **The audience is wider than developers.** Both commenters are in AI marketing or content, not engineering, yet they pay for AI APIs.
 - **The use moment is renewal or switching.** People will check before committing to a provider.
+- **"Why not just OpenRouter?" is the first objection from developers.** Expect it everywhere; answer it before they ask.
 
 ## Ideas from feedback
 
 - [x] Put the live spread ("same model, up to N× different monthly bill", with the real cheapest and dearest) at the top of the homepage, updated daily. *(Both comments, 2026-11-28)*
 - [ ] Post the full 51-provider DeepSeek breakdown on r/LocalLLaMA once the Reddit account has enough karma. *(GTM consultant, 2026-11-28)*
 - [ ] Consider a "Check before you renew your AI provider" angle in posts. *(AI video specialist, 2026-11-28)*
+- [ ] Answer "how is this different from OpenRouter's price sort?" on the homepage or in the FAQ: ranked by your bill, direct providers beyond OpenRouter, batch and cache. *(Reddit comment, 2026-11-28)*
 - [ ] Find 2 or 3 Discord servers where people build with AI APIs and share in their showcase channels. *(Reddit comment, 2026-11-28)*
 
 ## How to add an entry
