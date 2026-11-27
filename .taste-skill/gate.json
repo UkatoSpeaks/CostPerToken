@@ -1,34 +1,16 @@
 {
- "start": "2026-11-27T09:51:45.994Z",
- "round": 2,
+ "start": "2026-11-27T10:50:26.956Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-11-27T10:39:12.737Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 5,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-11-27T10:41:16.491Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 1,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-11-27T10:43:15.533Z",
+   "at": "2026-11-27T10:52:48.378Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 2,
+   "round": 0,
    "reused": false,
    "stopHookActive": false
   }
@@ -36,21 +18,17 @@
  "max": 3,
  "marker": {
   "page": "out/index.html",
-  "dir": "/Users/anuragchaudhary/Projects/costpertoken",
-  "kind": "software",
-  "start": "2026-11-27T09:51:45.994Z",
-  "by": "start.mjs",
   "url": null,
   "root": "out",
+  "kind": "software",
   "category": "LLM API price comparison",
-  "primary": "Get price alerts"
+  "primary": "Get price alerts",
+  "rounds": 3,
+  "start": "2026-11-27T10:50:26.956Z",
+  "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "de6542e64b4ab4ac:0eb828c9",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "7771dc86bf948e85",
+ "fp": "17fb0571b55f5d90",
  "page": "out/index.html",
  "found": {
   "fails": [
@@ -297,8 +275,8 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 101,
-   "layout": 4
+   "consistency": 138,
+   "layout": 3
   }
  },
  "open": [],
@@ -356,5 +334,5 @@
   }
  ],
  "warnCount": 19,
- "at": "2026-11-27T10:43:15.534Z"
+ "at": "2026-11-27T10:52:48.379Z"
 }
