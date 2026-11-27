@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Sun/moon switch. The theme itself is set before first paint by the head script in layout.tsx
- * (saved choice, else the system setting); this only flips it and remembers the choice.
+ * Sun/moon switch. The site is light by default; the head script in layout.tsx applies dark before
+ * first paint only when the visitor chose it here. This flips the theme and remembers the choice.
  * Both icons are rendered and CSS shows the right one, so server and browser HTML always match.
  */
 export default function ThemeToggle() {
