@@ -78,6 +78,14 @@
    "decision": "allow",
    "reason": "no build is active here",
    "stopHookActive": true
+  },
+  {
+   "at": "2026-11-27T12:46:34.035Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
   }
  ],
  "max": 3,

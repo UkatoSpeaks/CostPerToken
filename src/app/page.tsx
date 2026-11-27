@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Header, Footer, MAIN } from "@/components/site";
 
 /* type: software
    deal: hero collage, nav nav-centre (dealt nav-cards: no photographs, re-dealt), close close-type, footer footer-dark,
@@ -11,7 +12,6 @@ const v = (o: Record<string, string | number>) => o as CSSProperties;
 const arrow = (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
 );
-const MAIN = "Get price alerts";
 // Formspree collects the alert sign-ups (Formspree account: CostPerToken alerts).
 const FORM = "https://formspree.io/f/mqpqjvqe";
 
@@ -90,23 +90,7 @@ const faq = [
 export default function Home() {
   return (
     <>
-      <header className="nav nav--centre">
-        <div className="wrap nav__bar">
-          <a className="skip-link" href="#top">Skip to content</a>
-          <a className="nav__logo" href="#top"><span className="mark" data-mark="arc" aria-hidden="true" />CostPerToken</a>
-          <nav className="nav__links" aria-label="Main">
-            <div className="nav__item"><a className="nav__link" href="#compare">Compare</a></div>
-            <div className="nav__item"><a className="nav__link" href="#sources">Sources</a></div>
-            <div className="nav__item"><a className="nav__link" href="#alerts">Alerts</a></div>
-            <div className="nav__item"><a className="nav__link" href="#providers">Providers</a></div>
-            <div className="nav__item"><a className="nav__link" href="#questions">Questions</a></div>
-          </nav>
-          <div className="nav__actions"><a className="btn btn--primary" href="#alerts">{MAIN}</a></div>
-          <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          </button>
-        </div>
-      </header>
+      <Header />
 
       <main id="top">
         <section className="hero hero--collage" data-enter="" aria-labelledby="hero-h">
@@ -114,8 +98,8 @@ export default function Home() {
             <div className="hero__text span-5">
               <h1 id="hero-h">LLM API prices, ranked by your monthly bill</h1>
               <p className="hero__lead">The cheapest price per token is often not the cheapest bill. CostPerToken ranks every provider of a model by what your traffic would cost each month.</p>
-              <div className="btn-row"><a className="btn btn--primary" href="#alerts">{MAIN}{arrow}</a><a className="btn btn--secondary" href="#compare">See a worked example</a></div>
-              <p className="hero__proof">Preview with real OpenRouter prices, checked 27 Nov 2026. The calculator opens soon.</p>
+              <div className="btn-row"><a className="btn btn--primary" href="#alerts">{MAIN}{arrow}</a><a className="btn btn--secondary" href="/calculator">Open the calculator</a></div>
+              <p className="hero__proof">Preview with real OpenRouter prices, checked 27 Nov 2026.</p>
             </div>
             <div className="hero__art span-6 start-7" role="img" aria-label="DeepSeek V4.1 Flash on five providers, ranked by monthly bill: DeepInfra cheapest at $74.93">
               <div className="ly-piece ly-piece--main d-win" aria-hidden="true">
@@ -151,7 +135,7 @@ export default function Home() {
               <h2 id="compare-h" className="span-5">Every route of a model, priced for one workload</h2>
               <div className="span-6 start-7 stack-4">
                 <p>A preview with the Support bot sample: 300,000 requests a month, 2,000 tokens in, 400 out, half cached. Left, each model&rsquo;s cheapest route. Right, all six routes for Claude Opus 5.5.</p>
-                <a className="link" href="#sources">See where prices come from</a>
+                <a className="link" href="/models/claude-opus-5-5">See every Claude Opus 5.5 route</a>
               </div>
             </div>
             <div className="ui app" role="img" aria-label="Eight models ranked by monthly bill beside Claude Opus 5.5 on six providers, five at $3,660 and one at $7,320" data-ui-pause-host="">
@@ -223,7 +207,7 @@ export default function Home() {
             <div className="grid grid--top">
               <div className="span-5 stack-5">
                 <h2 id="alerts-h">Emails you when a price drops</h2>
-                <p className="t-lead">Name the model you run. When a provider changes that model's price, you get one email with the old and new price.</p>
+                <p className="t-lead">Name the model you run. When a provider changes that model&rsquo;s price, you get one email with the old and new price.</p>
                 <form className="form" action={FORM} method="post" data-endpoint={FORM} data-sent="You're on the list. We'll email you when that model's price changes." noValidate>
                   <input type="hidden" name="_subject" value="New CostPerToken price alert" />
                   {/* Formspree drops any submission that fills this hidden field (bots do). */}
@@ -294,8 +278,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-        <div className="wrap">
+      <Footer close={
           <div className="closing__cta close--type">
             <div className="section-head">
               <h2 id="close-h">Know when your model gets cheaper</h2>
@@ -303,22 +286,7 @@ export default function Home() {
             </div>
             <a className="btn btn--primary btn--xl btn--wide" href="#alerts">{MAIN}{arrow}</a>
           </div>
-          <div className="closing__links">
-            <div className="grid">
-              <div className="span-6 stack-4">
-                <a className="nav__logo" href="#top"><span className="mark" data-mark="arc" aria-hidden="true" />CostPerToken</a>
-                <p className="footer__lede">LLM API prices, ranked by your monthly bill.</p>
-              </div>
-              <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="#compare">Compare</a></li><li><a href="#alerts">Alerts</a></li></ul></div>
-              <div className="span-2 footer__col"><h3>Data</h3><ul><li><a href="#sources">Sources</a></li><li><a href="#providers">Providers</a></li></ul></div>
-              <div className="span-2 footer__col"><h3>Help</h3><ul><li><a href="#questions">Questions</a></li></ul></div>
-            </div>
-            <div className="footer__legal">
-              <span>&copy; 2026 CostPerToken. Product names and logos are trademarks of their owners.</span>
-            </div>
-          </div>
-        </div>
-      </footer>
+      } />
       <nav className="actionbar" aria-label="Quick actions"><a className="btn btn--primary" href="#alerts">{MAIN}</a></nav>
     </>
   );

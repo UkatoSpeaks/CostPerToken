@@ -3,7 +3,7 @@
  * Run: pnpm snapshot. Every offer keeps its source URL; a missing price stays null, never 0.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { modelKey, providerKey, NOT_AN_API } from "../src/lib/normalize";
+import { modelKey, modelName, providerKey, providerName, NOT_AN_API } from "../src/lib/normalize";
 
 const OR_MODELS = "https://openrouter.ai/api/v1/models";
 const LITELLM = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json";
@@ -78,6 +78,24 @@ await pool(orModels, 6, async (m) => {
   }
 });
 
+// OpenRouter lists batch as its own model id ("…:batch"); move those prices onto the base model's routes.
+let batchFolded = 0;
+// A provider can list a model several times (a standard and a priority rate), so pair batch and standard
+// listings in price order: the cheapest batch rate goes with the cheapest standard rate, and so on.
+const byInput = (x: Offer, y: Offer) => (x.input ?? 0) - (y.input ?? 0);
+const batchGroups = new Map<string, Offer[]>();
+for (const o of offers) if (o.model.endsWith("-batch")) {
+  const k = `${o.model.slice(0, -"-batch".length)}|${o.provider}`;
+  batchGroups.set(k, [...(batchGroups.get(k) ?? []), o]);
+}
+for (const [k, batch] of batchGroups) {
+  const [base, provider] = k.split("|");
+  const standard = offers.filter((o) => o.model === base && o.provider === provider).sort(byInput);
+  batch.sort(byInput).forEach((bo, i) => { const o = standard[i]; if (o && o.batchInput == null) { o.batchInput = bo.input; o.batchOutput = bo.output; batchFolded++; } });
+}
+for (let i = offers.length - 1; i >= 0; i--) if (offers[i].model.endsWith("-batch")) offers.splice(i, 1);
+for (const k of [...models.keys()]) if (k.endsWith("-batch")) models.delete(k);
+
 // 2. LiteLLM: the direct-provider list prices, including batch, image, audio and video rates.
 const ll: Record<string, any> = await json(LITELLM);
 const routed = new Set(offers.map((o) => `${o.model}|${o.provider}`));
@@ -97,11 +115,19 @@ for (const [id, e] of Object.entries(ll)) {
   };
   if (NOT_AN_API.has(offer.provider)) continue;
   if ([offer.input, offer.output, offer.perImage, offer.perSecond, offer.perRequest].every((x) => x == null)) continue; // unpriced
-  if (routed.has(`${offer.model}|${offer.provider}`)) { skippedRouted++; continue; } // OpenRouter already has this route, with quantization
-  addModel(offer.model, offer.model, e.litellm_provider, offer.context, e.mode ? [e.mode] : [], id);
+  if (routed.has(`${offer.model}|${offer.provider}`)) { // OpenRouter already has this route, with quantization
+    skippedRouted++;
+    if (offer.batchInput != null) for (const o of offers) if (o.model === offer.model && o.provider === offer.provider && o.batchInput == null && o.input === offer.input) { o.batchInput = offer.batchInput; o.batchOutput = offer.batchOutput; }
+    continue;
+  }
+  addModel(offer.model, modelName(offer.model), e.litellm_provider, offer.context, e.mode ? [e.mode] : [], id);
   providers.set(offer.provider, providers.get(offer.provider) ?? e.litellm_provider);
   offers.push(offer);
 }
+
+// One display name per provider, so DeepInfra reads the same whichever source listed it.
+for (const [id, raw] of providers) providers.set(id, providerName(id, raw));
+for (const o of offers) o.providerName = providers.get(o.provider)!;
 
 // 3. Drop exact duplicate rows (one host listed twice at the same prices), then models with no offer left.
 const seen = new Set<string>();
@@ -122,9 +148,25 @@ const out = {
 mkdirSync("data", { recursive: true });
 writeFileSync("data/prices.json", JSON.stringify(out));
 
+// The calculator's slice for the browser: chat offers with both token prices, as compact rows.
+const chat = offers.filter((o) => o.mode === "chat" && o.input != null && o.output != null);
+const calcModels = [...new Set(chat.map((o) => o.model))].sort();
+const names = new Map(out.models.map((m) => [m.key, m.name]));
+const urls = [...new Set(chat.map((o) => o.sourceUrl))];
+mkdirSync("public/data", { recursive: true });
+writeFileSync("public/data/calc.json", JSON.stringify({
+  checkedAt: now,
+  models: calcModels.map((k) => [k, names.get(k) ?? k]),
+  // [model index, provider, detail (quantization or region), input, output, cache read, batch input, batch output, source index]
+  offers: chat.map((o) => [calcModels.indexOf(o.model), o.providerName, o.quantization ?? o.region ?? "", o.input, o.output, o.cacheRead, o.batchInput, o.batchOutput, urls.indexOf(o.sourceUrl)]),
+  sources: urls,
+}));
+console.log(`calculator: ${calcModels.length} models, ${chat.length} offers`);
+
 const tokenModels = new Set(offers.filter((o) => o.input != null).map((o) => o.model));
 console.log(`models ${out.models.length} (token-priced ${tokenModels.size}), providers ${out.providers.length}, offers ${offers.length}`);
 console.log(`openrouter routes ${offers.filter((o) => o.source === "openrouter").length} (${failed} models failed), litellm offers ${offers.filter((o) => o.source === "litellm").length}`);
 console.log(`skipped: ${skippedDeprecated} deprecated, ${skippedRouted} already routed via OpenRouter, ${dupes} exact duplicates`);
+console.log(`batch rates attached from OpenRouter :batch models: ${batchFolded}; routes with a batch rate: ${offers.filter((o) => o.batchInput != null).length}`);
 console.log(`free (both input and output $0): ${offers.filter((o) => o.input === 0 && o.output === 0).length}`);
 console.log(`vs tokenpricing.co: 724 models, 273 providers`);

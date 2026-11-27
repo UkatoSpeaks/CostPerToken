@@ -26,3 +26,10 @@ test("rank sorts cheapest first", () => {
   ]);
   assert.deepEqual(r.map((o) => o.id), ["b", "a"]);
 });
+
+test("a provider's own batch rates replace the standard ones when batch is on", () => {
+  const p = { input: 2, output: 8, cacheRead: 0.5, batchDiscount: null, batchInput: 1, batchOutput: 4 };
+  // 10k req × (600×$1 + 400×$0.5 + 500×$4) / 1M = $28
+  assert.equal(monthlyCost({ ...w, batch: true }, p), 28);
+  assert.equal(monthlyCost(w, p), 54);
+});

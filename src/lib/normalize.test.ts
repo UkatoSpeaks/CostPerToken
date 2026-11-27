@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { modelKey, providerKey } from "./normalize";
+import { modelKey, providerKey, providerName, modelName } from "./normalize";
 
 test("one key for a model across OpenRouter, Bedrock and Azure", () => {
   for (const raw of ["anthropic/claude-opus-5.5", "us.anthropic.claude-opus-5-5", "global.anthropic.claude-opus-5-5", "azure_ai/claude-opus-5-5", "claude-opus-5-5"])
@@ -35,4 +35,32 @@ test("folds LiteLLM's per-family provider names into one provider", () => {
   assert.equal(providerKey("vertex_ai-deepseek_models"), "google-vertex");
   assert.equal(providerKey("text-completion-openai"), "openai");
   assert.equal(providerKey("z_ai"), providerKey("zai"));
+});
+
+test("display names: known ids, OpenRouter's own names, then a tidy fallback", () => {
+  assert.equal(providerName("clf-ai-gateway", "clf_ai_gateway"), "Cloudflare AI Gateway");
+  assert.equal(providerName("inferencenet", "InferenceNet"), "InferenceNet");
+  assert.equal(providerName("pareto-inference", "pareto_inference"), "Pareto Inference");
+});
+
+test("OpenRouter's batch and free variants get a suffix the snapshot can fold or label", () => {
+  assert.equal(modelKey("anthropic/claude-opus-5.5:batch"), "claude-opus-5-5-batch");
+  assert.equal(modelKey("meta-llama/llama-4-scout:free"), "llama-4-scout-free");
+});
+
+test("a vendor written before the family name is the same model", () => {
+  assert.equal(modelKey("anthropic-claude-3-5-haiku"), "claude-3-5-haiku");
+  assert.equal(modelKey("vertex_ai/meta-llama-4-scout"), "llama-4-scout");
+});
+
+test("readable names for LiteLLM-only models", () => {
+  assert.equal(modelName("claude-3-5-haiku"), "Claude 3.5 Haiku");
+  assert.equal(modelName("llama-4-scout-17b-16e-instruct"), "Llama 4 Scout 17B 16E Instruct");
+  assert.equal(modelName("gpt-6-luna"), "GPT 6 Luna");
+  assert.equal(modelName("deepseek-v3-2"), "DeepSeek V3.2");
+});
+
+test("Vertex's @default and dated tags are the same model", () => {
+  assert.equal(modelKey("vertex_ai/claude-haiku-5-5@default"), "claude-haiku-5-5");
+  assert.equal(modelKey("claude-opus-5-5@20260921"), "claude-opus-5-5");
 });
