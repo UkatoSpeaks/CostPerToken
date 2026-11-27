@@ -1,0 +1,27 @@
+# Feedback log
+
+Every piece of feedback from launch onwards, to learn who CostPerToken resonates with and what to build next.
+Roles only, no names: this repo is public.
+
+## Log
+
+| Date | Channel | Who (role) | What they said | What it tells us |
+|---|---|---|---|---|
+| 2026-11-28 | LinkedIn comment | GTM and user acquisition consultant for AI tools and SaaS | "18x for same model?? That's crazy." Put that number at the top of the homepage; share the 51-provider breakdown on r/LocalLLaMA. | The price spread is the hook that stops people. Lead with it on the homepage. An expert in acquisition independently recommends r/LocalLLaMA. |
+| 2026-11-28 | LinkedIn comment | AI video specialist and content creator (20K+ Instagram) | The $64.80 vs $1,179 gap is what they'll remember; input price alone is a poor guide once output and caching count. Plans to run their own support workload through it before renewing an API provider. | The core insight (bill, not rate) lands with non-developers who pay for AI. There is intent to use the calculator at renewal time, so a "compare before you renew" message may work. |
+
+## Patterns so far
+
+- **The spread is the hook.** Both comments quote the same-model price gap (18×, $64.80 vs $1,179). It is the most memorable fact we have.
+- **The audience is wider than developers.** Both commenters are in AI marketing or content, not engineering, yet they pay for AI APIs.
+- **The use moment is renewal or switching.** People will check before committing to a provider.
+
+## Ideas from feedback
+
+- [ ] Put the live spread ("same model, up to N× different monthly bill", with the real cheapest and dearest) at the top of the homepage, updated daily. *(Both comments, 2026-11-28)*
+- [ ] Post the full 51-provider DeepSeek breakdown on r/LocalLLaMA once the Reddit account has enough karma. *(GTM consultant, 2026-11-28)*
+- [ ] Consider a "Check before you renew your AI provider" angle in posts. *(AI video specialist, 2026-11-28)*
+
+## How to add an entry
+
+Paste the comment to Claude with where it came from, or add a row yourself: date, channel, the person's role (never their name), what they said, and what it tells us. Update "Patterns so far" when something repeats.
