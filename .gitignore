@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# taste-skill scratch
+.taste-skill/chrome-*
+.taste-skill/shots/
+.taste-skill/data/
