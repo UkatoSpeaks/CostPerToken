@@ -221,7 +221,7 @@ export default function Home() {
                     <p className="field__error" id="f-model-err" hidden>Write the model&rsquo;s name, like Claude Sonnet 5.5.</p></div>
                   <div className="btn-row"><button className="btn btn--primary" type="submit">{MAIN}</button></div>
                   <p className="form__status" role="status" data-form-status="" />
-                  <p className="t-small muted">One email per change. Every email has an unsubscribe link.</p>
+                  <p className="t-small muted">One email per change, each with an unsubscribe link. Your email is used for nothing else; see <a href="/privacy">Privacy</a>.</p>
                 </form>
               </div>
               <div className="frame frame--split frame--lit span-6 start-7" id="alerts-frame">
@@ -259,7 +259,7 @@ export default function Home() {
                 <h2 id="questions-h">Questions</h2>
                 <p>About the prices, the maths and the alerts.</p>
                 <div className="panel cpt-code">
-                  <div className="stage"><div className="at-rise fit" style={v({ "--fit-max": "440px", "--ax": "24px", "--ay": "24px", "--ay-sm": "16px" })} data-ui-loop="">
+                  <div className="stage"><div className="at-rise fit" style={v({ "--fit-max": "none", "--ax": "0px", "--ay": "0px", "--ay-sm": "0px", "--ax-sm": "0px" })} data-ui-loop="">
                     <div className="ui ui-panel ui-code" data-ui="code">
                       <div className="ui-code__tabs"><span className="ui-code__tab is-on"><i className="ui-code__lang">TS</i>cost.ts</span><span className="ui-spacer" /><span className="ui-chip ui-chip--plain ui-code__chip" data-code-chip="">3 rates</span></div>
                       <pre className="ui-code__pre"><code>

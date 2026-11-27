@@ -1,7 +1,7 @@
 {
  "page": "/Users/anuragchaudhary/Projects/costpertoken/out/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-11-27T12:07:07.659Z",
+ "at": "2026-11-27T12:58:31.678Z",
  "out": "/Users/anuragchaudhary/Projects/costpertoken/.taste-skill/gate/consistency",
  "widths": [
   {
@@ -18,68 +18,48 @@
      "text": "What goes into the monthly bill?",
      "msg": "\"What goes into the monthly bill?\" names no product, part, place or section (the one brand line a page may have)",
      "stop": 5,
-     "crop": "1440-07-copy-headings.jpg",
+     "crop": "1440-05-copy-headings.jpg",
      "fix": "name the thing in every heading: the product, a part, the place or a section noun"
     },
     {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo",
-     "text": "CostPerToken",
-     "msg": "\"CostPerToken\" opens a section headed \"LLM API prices, ranked by your monthly bill\"",
-     "stop": 0,
-     "crop": "1440-01-nav-labels.jpg",
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
+     "check": "links",
      "sev": "WARN",
      "sel": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link",
-     "text": "Compare",
-     "msg": "\"Compare\" opens a section headed \"Every route of a model, priced for one workload\"",
+     "text": "Calculator",
+     "msg": "\"Calculator\" goes to /calculator, which does not exist here",
      "stop": 0,
-     "crop": "1440-02-nav-labels.jpg",
-     "fix": "name each nav link after the heading of the section it opens"
+     "crop": "1440-01-links.jpg",
+     "fix": "point every link at a real section, page or file"
     },
     {
-     "check": "nav-labels",
+     "check": "links",
      "sev": "WARN",
-     "sel": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link",
-     "text": "Alerts",
-     "msg": "\"Alerts\" opens a section headed \"Emails you when a price drops\"",
+     "sel": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link",
+     "text": "Models",
+     "msg": "\"Models\" goes to /models, which does not exist here",
      "stop": 0,
-     "crop": "1440-03-nav-labels.jpg",
-     "fix": "name each nav link after the heading of the section it opens"
+     "crop": "1440-02-links.jpg",
+     "fix": "point every link at a real section, page or file"
     },
     {
-     "check": "nav-labels",
+     "check": "links",
      "sev": "WARN",
-     "sel": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link",
-     "text": "Providers",
-     "msg": "\"Providers\" opens a section headed \"Prices from labs, clouds and model hosts\"",
-     "stop": 0,
-     "crop": "1440-04-nav-labels.jpg",
-     "fix": "name each nav link after the heading of the section it opens"
+     "sel": "div.wrap > div.grid.grid--top > div.span-6.start-7 > a.link",
+     "text": "See every Claude Opus 5.5 route",
+     "msg": "\"See every Claude Opus 5.5 route\" goes to /models/claude-opus-5-5, which does not exist here",
+     "stop": 1,
+     "crop": "1440-03-links.jpg",
+     "fix": "point every link at a real section, page or file"
     },
     {
      "check": "copy-length",
      "sev": "WARN",
      "sel": "section#questions",
      "text": "Questions",
-     "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 66 words a screen across the page (400 words in 6.1 screens): a tech page says it in about 80 or fewer",
+     "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 65 words a screen across the page (397 words in 6.1 screens): a tech page says it in about 80 or fewer",
      "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
      "stop": 6,
-     "crop": "1440-08-copy-length.jpg"
-    },
-    {
-     "check": "nav-current",
-     "sev": "WARN",
-     "sel": "header.nav.nav--centre",
-     "text": "",
-     "stop": 1,
-     "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
-     "crop": "1440-05-nav-current.jpg",
-     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls"
+     "crop": "1440-06-copy-length.jpg"
     },
     {
      "check": "one-screen",
@@ -89,7 +69,7 @@
      "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Emails you when a price drops\" is 632px of the 828px under the nav, and \"Prices from labs, clouds and m\" shows below it",
      "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
      "stop": 3,
-     "crop": "1440-06-one-screen.jpg"
+     "crop": "1440-04-one-screen.jpg"
     },
     {
      "check": "action-repeat",
@@ -98,7 +78,7 @@
      "text": "get price alerts",
      "stop": 11,
      "msg": "\"get price alerts\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-     "crop": "1440-12-action-repeat.jpg",
+     "crop": "1440-10-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
     },
     {
@@ -116,7 +96,7 @@
      "sev": "FAIL",
      "sel": "footer#contact",
      "text": "Know when your model gets cheaperFree. O",
-     "msg": "the section is 709px tall (0.8 screens), 191px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "msg": "the section is 741px tall (0.8 screens), 159px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
      "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
      "rule": "SR-2 T-height"
     },
@@ -125,7 +105,7 @@
      "sev": "FAIL",
      "sel": "section#questions",
      "text": "QuestionsAbout the prices, the maths and",
-     "msg": "the section is 1000px tall (1.1 screens), 100px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Every price shows its so\", \"Prices from labs, clouds\", \"Every route of a model, \") (SR-2)",
+     "msg": "the section is 976px tall (1.1 screens), 76px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Every price shows its so\", \"Prices from labs, clouds\", \"Every route of a model, \") (SR-2)",
      "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
      "rule": "SR-2 T-height"
     },
@@ -152,7 +132,7 @@
      "sev": "FAIL",
      "sel": "footer#contact",
      "text": "Know when your model gets cheaperFree. O",
-     "msg": "the section starts at 5200px, 200px above the screen grid (6 x 900px): sections start on whole screens (and 2 more like it: \"Emails you when a price \", \"Every price shows its so\") (SR-2)",
+     "msg": "the section starts at 5175px, 225px above the screen grid (6 x 900px): sections start on whole screens (and 2 more like it: \"Emails you when a price \", \"Every price shows its so\") (SR-2)",
      "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
      "rule": "SR-2 T-grid"
     },
@@ -180,7 +160,7 @@
      "sev": "FAIL",
      "sel": "h2#providers-h",
      "text": "Prices from labs, clouds and model hosts",
-     "msg": "the screen at scroll 2682px (the top of section 4) shows 268px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 4500px, scroll 5008px, scroll 1800px) (SR-4)",
+     "msg": "the screen at scroll 2682px (the top of section 4) shows 268px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 4500px, scroll 5015px, scroll 1800px) (SR-4)",
      "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
      "rule": "SR-4 T-views"
     }
@@ -227,10 +207,10 @@
     {
      "check": "fade-cut",
      "sev": "WARN",
-     "sel": "pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(1) > span.k",
-     "text": "function",
+     "sel": "div.ui.ui-panel > pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(1)",
+     "text": "function monthly(w, p) {",
      "stop": 6,
-     "msg": "2 lines of div.ui.ui-panel fade out under its edge (\"function\", \"const\"): drawn at a fraction of #0b0c0e on #fffeff, half-erased",
+     "msg": "5 lines of div.ui.ui-panel fade out under its edge (\"function monthly(w, p)\", \"function\", \"monthly\"): drawn at a fraction of #4e4e50 on #fffeff, half-erased",
      "crop": "390-04-fade-cut.jpg",
      "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased"
     }
@@ -273,7 +253,7 @@
  },
  "counts": {
   "FAIL": 10,
-  "WARN": 12
+  "WARN": 10
  },
  "checks": {
   "assets": "PASS",
@@ -343,13 +323,13 @@
   "section-gaps": "PASS",
   "proximity": "WARN",
   "hole": "PASS",
-  "links": "PASS",
+  "links": "WARN",
   "forms": "not checked",
   "photo-upscale": "PASS",
   "photo-set": "PASS",
   "photo-credit": "PASS",
   "nav-family": "PASS",
-  "nav-labels": "WARN",
+  "nav-labels": "PASS",
   "link-styles": "PASS",
   "heading-align": "PASS",
   "label-centre": "PASS",
@@ -362,7 +342,7 @@
   "fade-cut": "WARN",
   "photo-weight": "PASS",
   "copy-length": "WARN",
-  "nav-current": "WARN",
+  "nav-current": "PASS",
   "progress-bar": "PASS",
   "photo-repeat": "PASS",
   "button-contrast": "PASS",

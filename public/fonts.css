@@ -1,0 +1,17 @@
+/* Switzer — via fontshare */
+@font-face {
+  font-family: 'Switzer';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/switzer-100-900-normal-2a46d022.woff2') format('woff2');
+}
+
+/* Tabular — via fontshare */
+@font-face {
+  font-family: 'Tabular';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/tabular-300-700-normal-cdcd9fc3.woff2') format('woff2');
+}

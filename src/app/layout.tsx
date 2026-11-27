@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 
 const title = "CostPerToken: LLM API price comparison for developers";
 const description =
@@ -25,21 +26,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // The kit's head scripts add classes to <html> before React hydrates.
     <html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion="" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" />
+        {/* Self-hosted: Switzer and Tabular (Indian Type Foundry, via Fontshare), in public/fonts */}
+        <link rel="preload" href="/fonts/switzer-100-900-normal-2a46d022.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="stylesheet" href="/fonts.css" />
         {kitCss.map((f) => <link key={f} rel="stylesheet" href={`/assets/${f}`} />)}
         <style>{`:root {
   --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
   --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
   --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
   --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
-  --font-display: "Funnel Display", system-ui, sans-serif;
-  --font-text: "Funnel Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --font-display: "Switzer", system-ui, sans-serif;
+  --font-text: "Switzer", system-ui, sans-serif;
+  --font-mono: "Tabular", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
   --ly-scale: 0.98;
 }`}</style>
         <link rel="stylesheet" href="/page.css" />
@@ -51,6 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
+        {/* Vercel Web Analytics: page views only, no cookies; active once deployed on Vercel */}
+        <Analytics />
         {/* After hydration, so the kit's DOM changes never fight React's. */}
         {kitJs.map((f) => <Script key={f} type="module" src={`/assets/${f}`} strategy="afterInteractive" />)}
       </body>

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
 export const MAIN = "Get price alerts";
+/** Public contact for data requests, as the owner chose (also where Formspree sends sign-ups). */
+export const CONTACT = "chaudharyanurag801@gmail.com";
 const NAV = [
   ["/calculator", "Calculator"],
   ["/models", "Models"],
@@ -50,6 +52,7 @@ export function Footer({ close }: { close?: ReactNode }) {
           </div>
           <div className="footer__legal">
             <span>&copy; 2026 CostPerToken. Product names and logos are trademarks of their owners.</span>
+            <span><a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a></span>
           </div>
         </div>
       </div>
