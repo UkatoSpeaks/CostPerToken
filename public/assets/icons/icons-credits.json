@@ -36,6 +36,42 @@
     "markUrl": "https://azure.microsoft.com/"
   },
   {
+    "file": "baidu.svg",
+    "icon": "si:baidu",
+    "name": "Baidu",
+    "kind": "mono",
+    "source": "simple-icons@16.30.0",
+    "author": "Simple Icons Collaborators",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true,
+    "colour": "one-colour fallback in the brand hex"
+  },
+  {
+    "file": "bytedance.svg",
+    "icon": "si:bytedance",
+    "name": "ByteDance",
+    "kind": "mono",
+    "source": "simple-icons@16.30.0",
+    "author": "Simple Icons Collaborators",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true,
+    "colour": "one-colour fallback in the brand hex"
+  },
+  {
+    "file": "claude.svg",
+    "icon": "logos:claude-icon",
+    "name": "Claude",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://claude.ai/"
+  },
+  {
     "file": "cloudflare.svg",
     "icon": "logos:cloudflare-icon",
     "name": "Cloudflare",
@@ -48,6 +84,18 @@
     "markUrl": "https://www.cloudflare.com/"
   },
   {
+    "file": "cohere.svg",
+    "icon": "logos:cohere-icon",
+    "name": "Cohere",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://cohere.com"
+  },
+  {
     "file": "deepseek.svg",
     "icon": "logos:deepseek-icon",
     "name": "DeepSeek",
@@ -58,6 +106,18 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://www.deepseek.com/en/"
+  },
+  {
+    "file": "fireworks-ai.svg",
+    "icon": "logos:fireworks-ai",
+    "name": "Fireworks Ai",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://fireworks.ai"
   },
   {
     "file": "gemini.svg",
@@ -84,6 +144,18 @@
     "markUrl": "https://cloud.google.com/"
   },
   {
+    "file": "google-icon.svg",
+    "icon": "logos:google-icon",
+    "name": "Google",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.google.com/"
+  },
+  {
     "file": "grok.svg",
     "icon": "logos:grok-icon",
     "name": "Grok",
@@ -94,6 +166,78 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://grok.com/"
+  },
+  {
+    "file": "ibm.svg",
+    "icon": "logos:ibm",
+    "name": "Ibm",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.ibm.com/"
+  },
+  {
+    "file": "inceptionlabs-icon.svg",
+    "icon": "logos:inceptionlabs-icon",
+    "name": "Inceptionlabs",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.inceptionlabs.ai"
+  },
+  {
+    "file": "jina.svg",
+    "icon": "logos:jina",
+    "name": "Jina",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://jina.ai/"
+  },
+  {
+    "file": "meta.svg",
+    "icon": "logos:meta-icon",
+    "name": "Meta",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.meta.com/"
+  },
+  {
+    "file": "microsoft-icon.svg",
+    "icon": "logos:microsoft-icon",
+    "name": "Microsoft",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.microsoft.com/"
+  },
+  {
+    "file": "minimax-icon.svg",
+    "icon": "logos:minimax-icon",
+    "name": "Minimax",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.minimax.io/"
   },
   {
     "file": "mistral.svg",
@@ -108,6 +252,30 @@
     "markUrl": "https://mistral.ai/"
   },
   {
+    "file": "moonshot-ai-icon.svg",
+    "icon": "logos:moonshot-ai-icon",
+    "name": "Moonshot Ai",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.moonshot.ai/"
+  },
+  {
+    "file": "nvidia.svg",
+    "icon": "logos:nvidia",
+    "name": "Nvidia",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.nvidia.com/"
+  },
+  {
     "file": "openai.svg",
     "icon": "logos:openai-icon",
     "name": "OpenAI",
@@ -118,6 +286,42 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://openai.com/"
+  },
+  {
+    "file": "perplexity.svg",
+    "icon": "logos:perplexity-icon",
+    "name": "perplexity",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.perplexity.ai/"
+  },
+  {
+    "file": "qwen-icon.svg",
+    "icon": "logos:qwen-icon",
+    "name": "Qwen",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://qwen.ai"
+  },
+  {
+    "file": "stability-ai-icon.svg",
+    "icon": "logos:stability-ai-icon",
+    "name": "Stability Ai",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://stability.ai/"
   },
   {
     "file": "togetherai.svg",
@@ -141,5 +345,40 @@
     "licence": "ISC",
     "url": "https://github.com/lucide-icons/lucide",
     "trademark": false
+  },
+  {
+    "file": "ui-cpu.svg",
+    "icon": "ui:cpu",
+    "name": "Cpu",
+    "kind": "line",
+    "source": "@iconify-json/lucide@1.2.100",
+    "author": "Lucide Contributors",
+    "licence": "ISC",
+    "url": "https://github.com/lucide-icons/lucide",
+    "trademark": false
+  },
+  {
+    "file": "xiaomi.svg",
+    "icon": "si:xiaomi",
+    "name": "Xiaomi",
+    "kind": "mono",
+    "source": "simple-icons@16.30.0",
+    "author": "Simple Icons Collaborators",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true,
+    "colour": "one-colour fallback in the brand hex"
+  },
+  {
+    "file": "z-ai.svg",
+    "icon": "logos:z-ai",
+    "name": "Z Ai",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://z.ai"
   }
 ]

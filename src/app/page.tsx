@@ -221,7 +221,7 @@ export default function Home() {
                     <p className="field__error" id="f-model-err" hidden>Write the model&rsquo;s name, like Claude Sonnet 5.5.</p></div>
                   <div className="btn-row"><button className="btn btn--primary" type="submit">{MAIN}</button></div>
                   <p className="form__status" role="status" data-form-status="" />
-                  <p className="t-small muted">One email per change, each with an unsubscribe link. Your email is used for nothing else; see <a href="/privacy">Privacy</a>.</p>
+                  <p className="t-small">One email per change, each with an unsubscribe link. Your email is used for nothing else; see <a href="/privacy">Privacy</a>.</p>
                 </form>
               </div>
               <div className="frame frame--split frame--lit span-6 start-7" id="alerts-frame">

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Header, Footer } from "@/components/site";
 import { checkedOn, model, pricedModels, routesFor, SAMPLE, type Route } from "@/lib/data";
 import { perM, sourceName, tokens, usd } from "@/lib/format";
+import { iconFor, makerOf } from "@/lib/makers";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => pricedModels().map((m) => ({ key: m.key }));
@@ -51,7 +52,11 @@ export default async function ModelPage({ params }: PageProps<"/models/[key]">) 
         <section className="section mp" aria-labelledby="mp-h">
           <div className="wrap">
             <div className="section-head">
-              <h1 id="mp-h">{m.name} API pricing</h1>
+              <div className="mp__title">
+                <img className="mp__icon" src={iconFor(key)} alt={makerOf(key)?.name ?? ""} width="40" height="40" />
+                <h1 id="mp-h">{m.name} API pricing</h1>
+              </div>
+              {makerOf(key) && <p className="mp__maker">Made by {makerOf(key)!.name}</p>}
               <p>
                 {routes.length} provider route{routes.length > 1 ? "s" : ""}, checked {checkedOn()}. For a sample chat workload, the cheapest is{" "}
                 <b>{top.providerName}</b> at <b>{usd.format(top.monthly)}</b> a month
@@ -101,7 +106,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[key]">) 
                 <h2 className="mp__h2">Other {m.name.split(" ")[0]} models</h2>
                 <ul className="mp__related">
                   {related.map(({ x, bill }) => (
-                    <li key={x.key}><a href={`/models/${x.key}`}>{x.name}</a><span>from {usd.format(bill)} a month</span></li>
+                    <li key={x.key}><a href={`/models/${x.key}`}><img className="ml__icon" src={iconFor(x.key)} alt="" width="20" height="20" loading="lazy" />{x.name}</a><span>from {usd.format(bill)} a month</span></li>
                   ))}
                 </ul>
               </>

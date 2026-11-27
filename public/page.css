@@ -290,3 +290,16 @@ input { caret-color: #1f2de6; }
 .prose__body ul { list-style: disc; }
 .prose__body li::marker { color: var(--muted); }
 .prose__body :is(p, li) { text-wrap: pretty; }
+
+/* ---------- maker logos: one quiet tile size, so colour marks, wordmarks and the neutral chip all sit alike ---------- */
+.ml__row > span.ml__model { display: flex; align-items: center; gap: var(--s-3); min-width: 0; text-align: left; }
+.ml__icon { flex: none; width: 32px; height: 32px; padding: 6px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.ml__icon[src$="ui-cpu.svg"] { opacity: .45; }
+.mp__title { display: flex; align-items: center; gap: var(--s-4); }
+.mp__icon { flex: none; width: 56px; height: 56px; padding: 10px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+.mp__icon[src$="ui-cpu.svg"] { opacity: .45; }
+.mp__maker { margin: 0; font-size: 15px !important; color: var(--muted); }
+.mp__related a { display: inline-flex; align-items: center; gap: var(--s-3); }
+.mp__related .ml__icon { width: 28px; height: 28px; padding: 5px; }
+@media (max-width: 1023px) { .ml__row > .ml__model { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .mp__icon { width: 44px; height: 44px; padding: 8px; } }

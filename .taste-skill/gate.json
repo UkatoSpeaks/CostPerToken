@@ -1,9 +1,9 @@
 {
  "start": "2026-11-27T12:58:31.261Z",
- "round": 1,
- "idle": 1,
+ "round": 3,
+ "idle": 0,
  "errors": 0,
- "status": "fail",
+ "status": "open",
  "history": [
   {
    "at": "2026-11-27T13:00:13.660Z",
@@ -37,6 +37,38 @@
    "stopHookActive": true,
    "decision": "allow",
    "reason": "nothing changed since the last block; this stop is allowed once without a round (a question to the user)"
+  },
+  {
+   "at": "2026-11-27T13:26:46.700Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 13,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "round 2 of 3: 13 FAILs remain:"
+  },
+  {
+   "at": "2026-11-27T13:37:19.546Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "open",
+   "fails": 11,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "rounds used up (3 of 3), 11 FAILs open:"
+  },
+  {
+   "at": "2026-11-27T13:37:23.996Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
   }
  ],
  "max": 3,
@@ -52,18 +84,34 @@
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "c890ce412836db9b:0eb828c9",
+ "roundKey": "82501140774d739f:433cb18a",
  "roundFree": false,
- "idleFree": true,
- "blockKey": "c890ce412836db9b:0eb828c9",
- "fp": "c890ce412836db9b",
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "82501140774d739f",
  "page": "out/index.html",
  "found": {
   "fails": [
    {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the script _vercel/insights/script.js did not load (404)",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "assets"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
     "check": "section-height",
     "where": "section#alerts \"Emails you when a price dropsName the mo\"",
-    "msg": "the section is 632px tall (0.7 screens), 268px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "msg": "the section is 643px tall (0.7 screens), 257px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
     "widths": [
      1440
@@ -116,7 +164,7 @@
    {
     "check": "section-height",
     "where": "section#providers \"Prices from labs, clouds and model hosts\"",
-    "msg": "the section starts at 3314px, 286px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+    "msg": "the section starts at 3325px, 275px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
     "widths": [
      1440,
@@ -136,7 +184,7 @@
    {
     "check": "one-section",
     "where": "h2#questions-h \"Questions\"",
-    "msg": "the screen at scroll 3600px (stride 4) shows 301px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "msg": "the screen at scroll 3600px (stride 4) shows 290px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
     "widths": [
      1440
@@ -152,7 +200,7 @@
    {
     "check": "one-section",
     "where": "h2#providers-h \"Prices from labs, clouds and model hosts\"",
-    "msg": "the screen at scroll 2700px (stride 3) shows 286px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "msg": "the screen at scroll 2700px (stride 3) shows 275px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
     "widths": [
      1440
@@ -290,9 +338,29 @@
     "from": "consistency"
    },
    {
+    "check": "links",
+    "where": "div.span-5.stack-5 > form.form > p.t-small > a \"Privacy\"",
+    "msg": "\"Privacy\" goes to /privacy, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.closing__links > div.footer__legal > span:nth-of-type(2) > a:nth-of-type(2) \"Terms\"",
+    "msg": "\"Terms\" goes to /terms, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "copy-length",
     "where": "section#questions \"Questions\"",
-    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 65 words a screen across the page (397 words in 6.1 screens): a tech page says it in about 80 or fewer",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 66 words a screen across the page (405 words in 6.1 screens): a tech page says it in about 80 or fewer",
     "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
     "widths": [
      1440
@@ -302,7 +370,7 @@
    {
     "check": "one-screen",
     "where": "section#alerts \"Emails you when a price drops\"",
-    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Emails you when a price drops\" is 632px of the 828px under the nav, and \"Prices from labs, clouds and m\" shows below it",
+    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Emails you when a price drops\" is 643px of the 828px under the nav, and \"Prices from labs, clouds and m\" shows below it",
     "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
     "widths": [
      1440
@@ -360,7 +428,7 @@
   {
    "check": "section-height",
    "where": "section#alerts \"Emails you when a price dropsName the mo\"",
-   "msg": "the section is 632px tall (0.7 screens), 268px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "msg": "the section is 643px tall (0.7 screens), 257px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
    "widths": [
     1440
@@ -413,7 +481,7 @@
   {
    "check": "section-height",
    "where": "section#providers \"Prices from labs, clouds and model hosts\"",
-   "msg": "the section starts at 3314px, 286px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+   "msg": "the section starts at 3325px, 275px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
    "widths": [
     1440,
@@ -433,7 +501,7 @@
   {
    "check": "one-section",
    "where": "h2#questions-h \"Questions\"",
-   "msg": "the screen at scroll 3600px (stride 4) shows 301px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "msg": "the screen at scroll 3600px (stride 4) shows 290px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
    "widths": [
     1440
@@ -449,7 +517,7 @@
   {
    "check": "one-section",
    "where": "h2#providers-h \"Prices from labs, clouds and model hosts\"",
-   "msg": "the screen at scroll 2700px (stride 3) shows 286px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "msg": "the screen at scroll 2700px (stride 3) shows 275px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
    "widths": [
     1440
@@ -545,8 +613,27 @@
    ]
   }
  ],
- "waived": [],
- "warnCount": 10,
- "at": "2026-11-27T13:00:18.032Z",
- "session": "34afe4c4-aaf4-4e48-8610-131601a48849"
+ "waived": [
+  {
+   "check": "assets",
+   "where": "(the page)",
+   "msg": "the script _vercel/insights/script.js did not load (404)",
+   "fix": "fix the path, or remove the reference",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "assets"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "_vercel/insights/script.js is Vercel Web Analytics; Vercel serves it only on the deployed site, so it is 404 locally by design"
+  }
+ ],
+ "warnCount": 12,
+ "at": "2026-11-27T13:37:19.548Z",
+ "session": "34afe4c4-aaf4-4e48-8610-131601a48849",
+ "openTold": true
 }

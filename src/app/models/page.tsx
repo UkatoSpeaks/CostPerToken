@@ -3,6 +3,7 @@ import { Header, Footer } from "@/components/site";
 import { checkedOn, pricedModels, routesFor } from "@/lib/data";
 import { perM, tokens, usd } from "@/lib/format";
 import ModelFilter from "./ModelFilter";
+import { iconFor, makerOf } from "@/lib/makers";
 
 export const metadata: Metadata = {
   title: "All LLM API prices: every model, every provider | CostPerToken",
@@ -38,7 +39,7 @@ export default function ModelsPage() {
               <div data-ml-list="">
                 {rows.map((r) => (
                   <div className="ml__row" role="row" key={r.key} data-ml-row="" data-name={r.name.toLowerCase()} data-key={r.key} data-routes={r.routes} data-bill={r.cheapest.monthly}>
-                    <span role="cell" className="calc__who"><a href={`/models/${r.key}`}><b>{r.name}</b></a><small>{r.routes} route{r.routes > 1 ? "s" : ""}</small></span>
+                    <span role="cell" className="ml__model"><img className="ml__icon" src={iconFor(r.key)} alt="" width="20" height="20" loading="lazy" /><span className="calc__who"><a href={`/models/${r.key}`}><b>{r.name}</b></a><small>{makerOf(r.key)?.name ? `${makerOf(r.key)!.name} · ` : ""}{r.routes} route{r.routes > 1 ? "s" : ""}</small></span></span>
                     <span role="cell" data-label="Cheapest">{r.cheapest.providerName}</span>
                     <span role="cell" data-label="Input">{perM(r.minIn)}</span>
                     <span role="cell" data-label="Output">{perM(r.minOut)}</span>

@@ -1,7 +1,7 @@
 {
  "page": "/Users/anuragchaudhary/Projects/costpertoken/out/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-11-27T12:58:31.678Z",
+ "at": "2026-11-27T13:35:37.400Z",
  "out": "/Users/anuragchaudhary/Projects/costpertoken/.taste-skill/gate/consistency",
  "widths": [
   {
@@ -12,13 +12,22 @@
    "errors": [],
    "findings": [
     {
+     "check": "assets",
+     "sev": "FAIL",
+     "sel": "(the page)",
+     "text": "",
+     "stop": null,
+     "msg": "the script _vercel/insights/script.js did not load (404)",
+     "fix": "fix the path, or remove the reference"
+    },
+    {
      "check": "copy-headings",
      "sev": "WARN",
      "sel": "div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(3) > h3",
      "text": "What goes into the monthly bill?",
      "msg": "\"What goes into the monthly bill?\" names no product, part, place or section (the one brand line a page may have)",
      "stop": 5,
-     "crop": "1440-05-copy-headings.jpg",
+     "crop": "1440-06-copy-headings.jpg",
      "fix": "name the thing in every heading: the product, a part, the place or a section noun"
     },
     {
@@ -52,21 +61,41 @@
      "fix": "point every link at a real section, page or file"
     },
     {
+     "check": "links",
+     "sev": "WARN",
+     "sel": "div.span-5.stack-5 > form.form > p.t-small > a",
+     "text": "Privacy",
+     "msg": "\"Privacy\" goes to /privacy, which does not exist here",
+     "stop": 4,
+     "crop": "1440-05-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "WARN",
+     "sel": "div.closing__links > div.footer__legal > span:nth-of-type(2) > a:nth-of-type(2)",
+     "text": "Terms",
+     "msg": "\"Terms\" goes to /terms, which does not exist here",
+     "stop": 7,
+     "crop": "1440-08-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
      "check": "copy-length",
      "sev": "WARN",
      "sel": "section#questions",
      "text": "Questions",
-     "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 65 words a screen across the page (397 words in 6.1 screens): a tech page says it in about 80 or fewer",
+     "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 66 words a screen across the page (405 words in 6.1 screens): a tech page says it in about 80 or fewer",
      "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
      "stop": 6,
-     "crop": "1440-06-copy-length.jpg"
+     "crop": "1440-07-copy-length.jpg"
     },
     {
      "check": "one-screen",
      "sev": "WARN",
      "sel": "section#alerts",
      "text": "Emails you when a price drops",
-     "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Emails you when a price drops\" is 632px of the 828px under the nav, and \"Prices from labs, clouds and m\" shows below it",
+     "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Emails you when a price drops\" is 643px of the 828px under the nav, and \"Prices from labs, clouds and m\" shows below it",
      "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
      "stop": 3,
      "crop": "1440-04-one-screen.jpg"
@@ -78,7 +107,7 @@
      "text": "get price alerts",
      "stop": 11,
      "msg": "\"get price alerts\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-     "crop": "1440-10-action-repeat.jpg",
+     "crop": "1440-12-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
     },
     {
@@ -86,7 +115,7 @@
      "sev": "FAIL",
      "sel": "section#alerts",
      "text": "Emails you when a price dropsName the mo",
-     "msg": "the section is 632px tall (0.7 screens), 268px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "msg": "the section is 643px tall (0.7 screens), 257px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
      "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
      "rule": "SR-2 T-height",
      "crop": "1440-rhythm-01-section-height.jpg"
@@ -114,7 +143,7 @@
      "sev": "FAIL",
      "sel": "section#questions",
      "text": "QuestionsAbout the prices, the maths and",
-     "msg": "the section starts at 4199px, 301px above the screen grid (5 x 900px): sections start on whole screens (SR-2)",
+     "msg": "the section starts at 4210px, 290px above the screen grid (5 x 900px): sections start on whole screens (SR-2)",
      "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
      "rule": "SR-2 T-grid"
     },
@@ -123,7 +152,7 @@
      "sev": "FAIL",
      "sel": "section#providers",
      "text": "Prices from labs, clouds and model hosts",
-     "msg": "the section starts at 3314px, 286px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+     "msg": "the section starts at 3325px, 275px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
      "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
      "rule": "SR-2 T-grid"
     },
@@ -132,7 +161,7 @@
      "sev": "FAIL",
      "sel": "footer#contact",
      "text": "Know when your model gets cheaperFree. O",
-     "msg": "the section starts at 5175px, 225px above the screen grid (6 x 900px): sections start on whole screens (and 2 more like it: \"Emails you when a price \", \"Every price shows its so\") (SR-2)",
+     "msg": "the section starts at 5186px, 214px above the screen grid (6 x 900px): sections start on whole screens (and 2 more like it: \"Emails you when a price \", \"Every price shows its so\") (SR-2)",
      "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
      "rule": "SR-2 T-grid"
     },
@@ -141,7 +170,7 @@
      "sev": "FAIL",
      "sel": "h2#questions-h",
      "text": "Questions",
-     "msg": "the screen at scroll 3600px (stride 4) shows 301px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "msg": "the screen at scroll 3600px (stride 4) shows 290px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
      "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
      "rule": "SR-4 T-views",
      "crop": "1440-rhythm-02-one-section.jpg"
@@ -151,7 +180,7 @@
      "sev": "FAIL",
      "sel": "h2#providers-h",
      "text": "Prices from labs, clouds and model hosts",
-     "msg": "the screen at scroll 2700px (stride 3) shows 286px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "msg": "the screen at scroll 2700px (stride 3) shows 275px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
      "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
      "rule": "SR-4 T-views"
     },
@@ -160,7 +189,7 @@
      "sev": "FAIL",
      "sel": "h2#providers-h",
      "text": "Prices from labs, clouds and model hosts",
-     "msg": "the screen at scroll 2682px (the top of section 4) shows 268px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 4500px, scroll 5015px, scroll 1800px) (SR-4)",
+     "msg": "the screen at scroll 2682px (the top of section 4) shows 257px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 4500px, scroll 5027px, scroll 1800px) (SR-4)",
      "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
      "rule": "SR-4 T-views"
     }
@@ -252,11 +281,11 @@
   "findings": []
  },
  "counts": {
-  "FAIL": 10,
-  "WARN": 10
+  "FAIL": 11,
+  "WARN": 12
  },
  "checks": {
-  "assets": "PASS",
+  "assets": "FAIL",
   "shader-lint": "PASS",
   "gl-fallback": "PASS",
   "empty-visual": "PASS",
