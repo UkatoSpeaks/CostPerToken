@@ -1,0 +1,49 @@
+name: Refresh prices
+
+# Every day: pull fresh prices, test, commit them; the push makes Vercel redeploy.
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC daily
+  workflow_dispatch: # the "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Fails, and so commits nothing, when a source is down or returns too little (see the guard in the script).
+      - run: pnpm snapshot
+
+      - run: pnpm test
+
+      - name: Commit the new prices
+        run: |
+          git add data/prices.json public/data/calc.json
+          if git diff --cached --quiet; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "costpertoken-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh prices ($(date -u +%Y-%m-%d))"
+          git push

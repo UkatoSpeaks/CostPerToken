@@ -145,6 +145,11 @@ const out = {
   models: [...models.values()].filter((m) => priced.has(m.key)).sort((a, b) => a.key.localeCompare(b.key)),
   offers,
 };
+// Refuse to publish a gutted price list when a source is down or half-answers (the daily job then fails loudly instead).
+const orRoutes = offers.filter((o) => o.source === "openrouter").length;
+const llOffers = offers.length - orRoutes;
+if (out.models.length < 1500 || orRoutes < 800 || llOffers < 3000 || failed > orModels.length * 0.1)
+  throw new Error(`snapshot looks incomplete: ${out.models.length} models, ${orRoutes} OpenRouter routes (${failed} models failed), ${llOffers} LiteLLM offers. Nothing written.`);
 mkdirSync("data", { recursive: true });
 writeFileSync("data/prices.json", JSON.stringify(out));
 
