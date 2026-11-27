@@ -6,27 +6,30 @@
     radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
     var(--ground-bg); }
 .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
-.hero__proof { font-size: var(--t-small); color: var(--muted); }
+.hero__proof { font-size: var(--t-small); color: var(--ink); }
 .ly-piece--main .d-row { grid-template-columns: minmax(0, 1fr) 72px 84px; padding-block: 11px; }
-.ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
+/* the window sits whole inside its frame; no sidebar, so each row stays on one line */
+.hero__art .d-win__body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.hero__art .d-side { display: none; }
+.hero__art > .ly-piece--main { width: calc(100% - 2 * var(--s-8)); }
+@media (max-width: 1279px) { .hero__art > .ly-piece--main { width: calc(100% - 2 * var(--s-6)); } }
+@media (max-width: 639px) { .hero__art > .ly-piece--main { width: calc(100% - 2 * var(--s-4)); } }
 .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
 .d-note__line:first-of-type { border-top: 0; }
 .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e6e8fb; color: #1f2de6; font-style: normal; font-size: 13px; font-weight: 500; }
 .d-note__line b { font-weight: 500; color: #16181a; }
 @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
-@media (max-width: 639px) { .ly-piece--main .d-row { grid-template-columns: minmax(0, 1fr) 84px; } .ly-piece--main .d-row .num { display: none; } }
+@media (max-width: 639px) { .ly-piece--main .d-row { grid-template-columns: minmax(0, 1fr) auto 84px; } .ly-piece--main .d-row .num { display: block; } }
 
 /* app-frame (sections-library.md recipe) */
 .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
 .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
 .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 @media (max-width: 1023px) {
   .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .app > .app__pane--list { max-height: 252px; }
-  .app > .app__pane--list::after { display: none; }
   .app .ui-win__side { display: none; }
   .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
   .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
@@ -45,35 +48,37 @@
 .cpt-open__head span, .cpt-note, .cpt-row small { color: var(--u-muted, #5d6470); font-size: 13px; }
 .cpt-row { display: grid; grid-template-columns: minmax(0, 2.4fr) repeat(4, minmax(0, .8fr)) minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--u-line, rgb(0 0 0 / .07)); font-variant-numeric: tabular-nums; }
 .cpt-row > span:not(.cpt-who) { text-align: right; }
+.cpt-row--head > span:first-child { text-align: left; }
 .cpt-row--head { font-size: 13px; color: var(--u-muted, #5d6470); padding-block: 8px; }
 .cpt-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .cpt-who > span { display: grid; min-width: 0; }
 .cpt-who b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cpt-bill { font-weight: 500; }
 .cpt-note { margin: 14px 0 0; }
-@media (max-width: 1279px) { .cpt-row { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, .8fr)) minmax(0, 1fr); } .cpt-row > :nth-child(5) { display: none; } }
-@media (max-width: 639px) { .cpt-open { padding: 16px; } .cpt-row { grid-template-columns: minmax(0, 1fr) auto auto; } .cpt-row > :nth-child(4), .cpt-row > :nth-child(5) { display: none; } .cpt-row > :nth-child(2) { display: none; } }
+@media (max-width: 1279px) { .cpt-open:not(.cpt-sources) .cpt-row { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, .8fr)) minmax(0, 1fr); } .cpt-open:not(.cpt-sources) .cpt-row > :nth-child(5) { display: none; } }
 
 /* the provider hub across the wrap */
-.cpt-hub { margin-top: var(--s-7); height: 520px; }
+/* the hub fills the rest of the screen under the heading */
+.cpt-hub { margin-top: var(--s-7); height: max(440px, calc(100svh - 360px)); }
 @media (max-width: 639px) { .cpt-hub { height: 380px; } }
 
 /* alerts: the split frame keeps its 5:4 (frame--lit would set 2:1) */
-#alerts-frame { --ratio: 100%; }
+#alerts-frame { --ratio: 70%; }
+/* the notification stack, whole and centred in its frame */
+.cpt-center > .at-rise { top: 50%; transform: translateY(-50%); }
 @media (min-width: 640px) and (max-width: 1023px) { #alerts-frame { --ratio: 40%; } }
-@media (max-width: 639px) { #alerts-frame { --ratio: 265%; } }
+@media (max-width: 639px) { #alerts-frame { --ratio: 100%; } .cpt-center > .at-rise { top: 50%; } }
 
 /* sources: the three rows with their source under the statement */
-.cpt-sources { margin-top: var(--s-8); border: 1px solid var(--u-border); border-radius: var(--u-r); background: var(--u-bg); }
+.cpt-sources { margin-top: var(--s-6); border: 1px solid var(--u-border); border-radius: var(--u-r); background: var(--u-bg); }
 .cpt-sources .cpt-row { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, .8fr)) minmax(0, 1.6fr) minmax(0, 1.2fr); }
 .cpt-sources .cpt-row:first-child { border-top: 0; }
 .cpt-src { color: var(--u-accent, #1f2de6); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1023px) { .cpt-sources .cpt-row { grid-template-columns: minmax(0, 1fr) auto auto; } .cpt-sources .cpt-row > :nth-child(n+4) { display: none; } }
-@media (max-width: 639px) { .cpt-sources .cpt-row > :nth-child(3) { display: none; } .cpt-sources .cpt-row:nth-child(3) { display: none; } }
 
 /* questions: the cost function's panel */
-.cpt-code { --p-h: 300px; margin-top: var(--s-6); }
-@media (max-width: 639px) { .cpt-code { --p-h: 540px; } }
+.cpt-code { --p-h: 340px; margin-top: var(--s-6); }
+.cpt-code .ui-code__hint { line-height: 1.45; }
+@media (max-width: 639px) { .cpt-code { --p-h: 360px; } }
 
 /* hero window: keep only whole rows inside the frame at each width */
 @media (max-width: 1279px) { .ly-piece--main .d-btn { display: none; } }
@@ -83,3 +88,54 @@
 
 /* the tablet stacks these splits past one screen: two there */
 @media (min-width: 640px) and (max-width: 1023px) { #questions { --h: 2; } .closing__links .footer__col { grid-column: span 4; } }
+
+/* every section is as tall as its content (the hero stays one screen), so no empty bands */
+html body main > section.section:not(.hero), html body footer.closing { height: auto; min-height: 0; }
+html body main > section.section:not(.hero) { padding-bottom: var(--padb); }
+@media (max-width: 639px) {
+  .cpt-open__head { flex-direction: column; gap: 4px; }
+}
+
+/* hero window: the sort it shows, as a quiet label rather than tabs that look clickable */
+.cpt-sorted { font-size: 13px; color: #5d6268; }
+/* the active count badge at 4.5:1 or more */
+.app .ui-win__nav.is-on em { color: var(--p-ink); }
+.app .ui-win__label { color: var(--p-muted); }
+
+/* sources: a real list; each price keeps its source link and date at every width */
+.cpt-src:hover { text-decoration-thickness: 2px; }
+@media (max-width: 1023px) {
+  .cpt-sources .cpt-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 6px; }
+  .cpt-sources .cpt-row > .cpt-who { grid-column: 1 / -1; }
+  .cpt-sources .cpt-row > span:not(.cpt-who), .cpt-sources .cpt-row > a { text-align: left; }
+}
+
+/* phones: each route a small card, name on top, then input, output and month; nothing hidden but the cache columns */
+@media (max-width: 639px) {
+  .cpt-open { padding: 16px; }
+  .cpt-open:not(.cpt-sources) .cpt-row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 6px; }
+  .cpt-open .cpt-row > .cpt-who { grid-column: 1 / -1; }
+  .cpt-open:not(.cpt-sources) .cpt-row > :nth-child(4), .cpt-open:not(.cpt-sources) .cpt-row > :nth-child(5) { display: none; }
+  .cpt-open .cpt-row--head > :first-child { display: none; }
+  .cpt-open .cpt-row > span:not(.cpt-who) { text-align: left; }
+  .cpt-who b { white-space: normal; }
+  .cpt-sources .cpt-row > span:not(.cpt-who) { text-align: left; }
+}
+
+/* the provider names, written out where the hub drops its labels */
+.cpt-hub-names { display: none; margin: var(--s-4) 0 0; font-size: 16px; line-height: 1.6; }
+@media (max-width: 639px) { .cpt-hub-names { display: block; } }
+
+/* browser surfaces in the palette */
+::selection { background: #1f2de6; color: #fff; }
+input { caret-color: #1f2de6; }
+
+/* phones: the source link and its date each get a line; the hero window keeps names, bills and chips */
+@media (max-width: 639px) {
+  .cpt-sources .cpt-row > a, .cpt-sources .cpt-row > span:last-child { grid-column: 1 / -1; }
+  .cpt-src { overflow-wrap: anywhere; }
+  .hero__art .cpt-sorted, .hero__art .d-row small { display: none; }
+}
+
+/* the spam trap: in the form, out of sight and out of reach */
+.cpt-trap { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; }

@@ -1,74 +1,24 @@
 {
  "page": "/Users/anuragchaudhary/Projects/costpertoken/out/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-11-27T10:50:27.367Z",
+ "at": "2026-11-27T12:07:07.659Z",
  "out": "/Users/anuragchaudhary/Projects/costpertoken/.taste-skill/gate/consistency",
  "widths": [
   {
    "width": 1440,
    "height": 900,
-   "screens": 9,
+   "screens": 8,
    "held": 0,
    "errors": [],
    "findings": [
-    {
-     "check": "scroll-reveal",
-     "sev": "FAIL",
-     "sel": "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary",
-     "text": "Get price alerts",
-     "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-     "stop": 7,
-     "crop": "1440-13-scroll-reveal.jpg",
-     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
-    },
-    {
-     "check": "scroll-reveal",
-     "sev": "FAIL",
-     "sel": "div.span-2.footer__col:nth-of-type(2) > ul > li:nth-of-type(2) > a",
-     "text": "Alerts",
-     "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-     "stop": 7,
-     "crop": "1440-14-scroll-reveal.jpg",
-     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
-    },
-    {
-     "check": "cut-text",
-     "sev": "WARN",
-     "sel": "ul.ui-notify__list > li.ui-note:nth-of-type(2) > span.ui-note__text > span.ui-note__body",
-     "text": "DeepInfra is cheapest for Support bot, $74.93 a ",
-     "msg": "shortened with an ellipsis",
-     "stop": 4,
-     "crop": "1440-06-cut-text.jpg",
-     "fix": "give the text room: no overflow clipping a line, no line past its box"
-    },
-    {
-     "check": "cut-text",
-     "sev": "WARN",
-     "sel": "ul.ui-notify__list > li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__body",
-     "text": "Five clouds at $4 in, $20 out per 1M tokens",
-     "msg": "cut 14px at the bottom by the overflow of div#alerts-frame: a fragment run out through its panel's edge",
-     "stop": 4,
-     "crop": "1440-07-cut-text.jpg",
-     "fix": "give the text room: no overflow clipping a line, no line past its box"
-    },
-    {
-     "check": "cut-text",
-     "sev": "WARN",
-     "sel": "div.at-rise.fit > div.ui.ui-panel > div.ui-code__hint > span:nth-of-type(2)",
-     "text": "Cached input pays the cache-read rate.",
-     "msg": "cut 6px at the bottom by the overflow of div.wrap > div.grid.grid--top > div.span-5.stack-4 > div.panel.cpt-code: a fragment run out through its panel's edge",
-     "stop": 6,
-     "crop": "1440-10-cut-text.jpg",
-     "fix": "give the text room: no overflow clipping a line, no line past its box"
-    },
     {
      "check": "copy-headings",
      "sev": "WARN",
      "sel": "div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(3) > h3",
      "text": "What goes into the monthly bill?",
      "msg": "\"What goes into the monthly bill?\" names no product, part, place or section (the one brand line a page may have)",
-     "stop": 6,
-     "crop": "1440-11-copy-headings.jpg",
+     "stop": 5,
+     "crop": "1440-07-copy-headings.jpg",
      "fix": "name the thing in every heading: the product, a part, the place or a section noun"
     },
     {
@@ -76,7 +26,7 @@
      "sev": "WARN",
      "sel": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo",
      "text": "CostPerToken",
-     "msg": "\"CostPerToken\" opens a section headed \"LLM API price comparison for developers\"",
+     "msg": "\"CostPerToken\" opens a section headed \"LLM API prices, ranked by your monthly bill\"",
      "stop": 0,
      "crop": "1440-01-nav-labels.jpg",
      "fix": "name each nav link after the heading of the section it opens"
@@ -86,7 +36,7 @@
      "sev": "WARN",
      "sel": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link",
      "text": "Compare",
-     "msg": "\"Compare\" opens a section headed \"Every route of a model, priced for your traffic\"",
+     "msg": "\"Compare\" opens a section headed \"Every route of a model, priced for one workload\"",
      "stop": 0,
      "crop": "1440-02-nav-labels.jpg",
      "fix": "name each nav link after the heading of the section it opens"
@@ -112,24 +62,14 @@
      "fix": "name each nav link after the heading of the section it opens"
     },
     {
-     "check": "fade-cut",
-     "sev": "WARN",
-     "sel": "ul.ui-notify__list > li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__title",
-     "text": "Claude Opus 5.5 27 Nov",
-     "stop": 4,
-     "msg": "2 lines of div.ui.ui-notify fade out under its edge (\"Claude Opus 5.5 27 Nov\", \"27 Nov\"): drawn at a fraction of #25303a on #fffeff, half-erased",
-     "crop": "1440-08-fade-cut.jpg",
-     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased"
-    },
-    {
      "check": "copy-length",
      "sev": "WARN",
      "sel": "section#questions",
      "text": "Questions",
-     "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 143); 59 words a screen across the page (351 words in 6 screens): a tech page says it in about 80 or fewer",
+     "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 167); 66 words a screen across the page (400 words in 6.1 screens): a tech page says it in about 80 or fewer",
      "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
      "stop": 6,
-     "crop": "1440-12-copy-length.jpg"
+     "crop": "1440-08-copy-length.jpg"
     },
     {
      "check": "nav-current",
@@ -142,24 +82,107 @@
      "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls"
     },
     {
+     "check": "one-screen",
+     "sev": "WARN",
+     "sel": "section#alerts",
+     "text": "Emails you when a price drops",
+     "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Emails you when a price drops\" is 632px of the 828px under the nav, and \"Prices from labs, clouds and m\" shows below it",
+     "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+     "stop": 3,
+     "crop": "1440-06-one-screen.jpg"
+    },
+    {
      "check": "action-repeat",
      "sev": "WARN",
      "sel": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
      "text": "get price alerts",
-     "stop": 10,
+     "stop": 11,
      "msg": "\"get price alerts\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-     "crop": "1440-15-action-repeat.jpg",
+     "crop": "1440-12-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
     },
     {
-     "check": "form-send",
-     "sev": "WARN",
-     "sel": "div.wrap > div.grid.grid--top > div.span-5.stack-5:nth-of-type(1) > form.form",
-     "text": "mailto:alerts@costpertoken.example",
-     "msg": "the form opens a mail to alerts@costpertoken.example: a stand-in until the client gives its form address; list it in the report",
-     "stop": 4,
-     "crop": "1440-09-form-send.jpg",
-     "fix": "send the form to the client's address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report"
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#alerts",
+     "text": "Emails you when a price dropsName the mo",
+     "msg": "the section is 632px tall (0.7 screens), 268px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height",
+     "crop": "1440-rhythm-01-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer#contact",
+     "text": "Know when your model gets cheaperFree. O",
+     "msg": "the section is 709px tall (0.8 screens), 191px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#questions",
+     "text": "QuestionsAbout the prices, the maths and",
+     "msg": "the section is 1000px tall (1.1 screens), 100px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Every price shows its so\", \"Prices from labs, clouds\", \"Every route of a model, \") (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#questions",
+     "text": "QuestionsAbout the prices, the maths and",
+     "msg": "the section starts at 4199px, 301px above the screen grid (5 x 900px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#providers",
+     "text": "Prices from labs, clouds and model hosts",
+     "msg": "the section starts at 3314px, 286px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer#contact",
+     "text": "Know when your model gets cheaperFree. O",
+     "msg": "the section starts at 5200px, 200px above the screen grid (6 x 900px): sections start on whole screens (and 2 more like it: \"Emails you when a price \", \"Every price shows its so\") (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "h2#questions-h",
+     "text": "Questions",
+     "msg": "the screen at scroll 3600px (stride 4) shows 301px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views",
+     "crop": "1440-rhythm-02-one-section.jpg"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "h2#providers-h",
+     "text": "Prices from labs, clouds and model hosts",
+     "msg": "the screen at scroll 2700px (stride 3) shows 286px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "h2#providers-h",
+     "text": "Prices from labs, clouds and model hosts",
+     "msg": "the screen at scroll 2682px (the top of section 4) shows 268px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 4500px, scroll 5008px, scroll 1800px) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views"
     }
    ],
    "glAsked": 0
@@ -167,39 +190,19 @@
   {
    "width": 390,
    "height": 844,
-   "screens": 12,
+   "screens": 10,
    "held": 0,
    "errors": [],
    "findings": [
     {
-     "check": "text-contrast",
-     "sev": "WARN",
-     "sel": "li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__title > time",
-     "text": "27 Nov",
-     "stop": 5,
-     "msg": "1 line of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"27 Nov\" in #6e7781 on #eef0f3 at 3.98:1",
-     "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
-     "crop": "390-04-text-contrast.jpg"
-    },
-    {
-     "check": "section-gaps",
-     "sev": "WARN",
-     "sel": "main#top > section.hero.hero--collage / section#compare",
-     "text": "",
-     "stop": 1,
-     "msg": "117px between these sections, -50% against the median 236px",
-     "crop": "390-01-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
-    },
-    {
-     "check": "section-gaps",
-     "sev": "WARN",
-     "sel": "section#questions / footer#contact",
-     "text": "",
-     "stop": 9,
-     "msg": "uneven space at the edge of a band: 207px outside its edge, 93px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "390-05-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div.span-5.stack-5 > form.form > div.btn-row > button.btn.btn--primary",
+     "text": "Get price alerts",
+     "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "390-02-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
     },
     {
      "check": "proximity",
@@ -217,19 +220,19 @@
      "sel": "div.cpt-row:nth-of-type(4) > span.cpt-who > span > b",
      "text": "Google",
      "stop": 1,
-     "msg": "2 lines of div.ui.ui-panel fade out under its edge (\"Google\", \"$3,660.00\"): drawn at a fraction of #0b0c0e on #eef0f3, half-erased",
-     "crop": "390-02-fade-cut.jpg",
+     "msg": "a line of div.ui.ui-panel fades out under its edge (\"Google\"): drawn at a fraction of #0b0c0e on #eef0f3, half-erased",
+     "crop": "390-01-fade-cut.jpg",
      "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased"
     },
     {
-     "check": "empty-area",
+     "check": "fade-cut",
      "sev": "WARN",
-     "sel": "footer#contact",
-     "text": "Know when your model gets cheaper",
-     "msg": "39% of the section is empty: 592px of empty rows between its content, in its 1491px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 10,
-     "crop": "390-06-empty-area.jpg",
-     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
+     "sel": "pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(1) > span.k",
+     "text": "function",
+     "stop": 6,
+     "msg": "2 lines of div.ui.ui-panel fade out under its edge (\"function\", \"const\"): drawn at a fraction of #0b0c0e on #fffeff, half-erased",
+     "crop": "390-04-fade-cut.jpg",
+     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased"
     }
    ],
    "glAsked": 0
@@ -269,8 +272,8 @@
   "findings": []
  },
  "counts": {
-  "FAIL": 2,
-  "WARN": 19
+  "FAIL": 10,
+  "WARN": 12
  },
  "checks": {
   "assets": "PASS",
@@ -293,7 +296,7 @@
   "collide": "PASS",
   "tap-size": "PASS",
   "row-gap": "PASS",
-  "cut-text": "WARN",
+  "cut-text": "PASS",
   "fold-cut": "PASS",
   "marquee": "PASS",
   "scroll-linked": "not checked",
@@ -334,10 +337,10 @@
   "centre-axis": "PASS",
   "tilt": "PASS",
   "contrast": "PASS",
-  "text-contrast": "WARN",
+  "text-contrast": "PASS",
   "body-size": "PASS",
   "busy-ground": "PASS",
-  "section-gaps": "WARN",
+  "section-gaps": "PASS",
   "proximity": "WARN",
   "hole": "PASS",
   "links": "PASS",
@@ -369,7 +372,7 @@
   "fact-agree": "PASS",
   "fold-action": "PASS",
   "action-count": "PASS",
-  "one-screen": "PASS",
+  "one-screen": "WARN",
   "hover": "not checked",
   "hover-move": "not checked",
   "product-shown": "PASS",
@@ -386,9 +389,9 @@
   "company-number": "PASS",
   "phone-number": "PASS",
   "hero-screen": "PASS",
-  "section-height": "PASS",
+  "section-height": "FAIL",
   "section-air": "PASS",
-  "one-section": "PASS",
+  "one-section": "FAIL",
   "one-heading": "PASS",
   "container-edges": "PASS",
   "row-lines": "PASS",
@@ -397,7 +400,7 @@
   "count-text": "PASS",
   "loop-cycle": "PASS",
   "section-tile": "PASS",
-  "empty-area": "WARN",
+  "empty-area": "PASS",
   "a11y-name": "PASS",
   "img-alt": "PASS",
   "field-label": "PASS",
@@ -417,6 +420,6 @@
   "assumed": "PASS",
   "run-on": "PASS",
   "form-fields": "PASS",
-  "form-send": "WARN"
+  "form-send": "PASS"
  }
 }
