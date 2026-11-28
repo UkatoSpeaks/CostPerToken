@@ -22,7 +22,9 @@ export async function POST(req: Request) {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ _subject: "New CostPerToken API key", email, building, keyId: id }),
-  }).catch((e) => console.error("formspree notify failed", e));
+  })
+    .then(async (r) => { if (!r.ok) console.error("formspree notify failed", r.status, (await r.text()).slice(0, 200)); })
+    .catch((e) => console.error("formspree notify failed", e));
 
   return Response.json({ key });
 }
