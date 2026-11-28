@@ -9,6 +9,7 @@ export const CONTACT = "chaudharyanurag801@gmail.com";
 const NAV = [
   ["/calculator", "Calculator"],
   ["/models", "Models"],
+  ["/api", "API"],
   ["/#sources", "Sources"],
   ["/#alerts", "Alerts"],
   ["/#questions", "Questions"],

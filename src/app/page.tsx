@@ -83,7 +83,7 @@ const faq = [
   ["What goes into the monthly bill?", "Requests times uncached input, cached input and output tokens, each at its own rate per million. Cache writes, long-context tiers and batch rates are not priced in yet."],
   ["What do fp8, fp4 and mxfp4 mean?", "The number format a host runs the model in. Lower precision is cheaper and can lower output quality, so every row shows it."],
   ["Why is the lowest input price not the cheapest?", "Output and cache rates differ too. On DeepSeek V4.1 Flash, Wafer charges least for input, yet DeepInfra bills $13.81 less a month."],
-  ["Can I get the prices as JSON?", "A JSON API is coming. People who sign up for price alerts hear first when it opens."],
+  ["Can I get the prices as JSON?", "Yes. Every price is one JSON file, refreshed daily and free, with a free API key if you want one. The API page in the menu shows how."],
 ];
 
 export default function Home() {

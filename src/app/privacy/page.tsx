@@ -16,6 +16,8 @@ export default function Privacy() {
       <h2>What we collect</h2>
       <h3>If you sign up for price alerts</h3>
       <p>Your email address and the model you want to watch. The form is handled by <a href="https://formspree.io/legal/privacy-policy">Formspree</a>, which stores the sign-up and forwards it to us by email. We use it only to email you about price changes for that model.</p>
+      <h3>If you get an API key</h3>
+      <p>Your email address and, if you write it, what you are building. They are sent to us through Formspree so we can tell you about API changes. Each call made with your key is logged with the key&rsquo;s id (not your email) so we can see how the API is used.</p>
       <h3>When you visit any page</h3>
       <p>We count page views with <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>. It sets no cookies and does not track you across sites; it records the page, the referring site, and your country and device type in aggregate.</p>
       <h3>What stays in your browser</h3>

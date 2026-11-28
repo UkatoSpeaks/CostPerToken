@@ -1,69 +1,124 @@
 import type { Metadata } from "next";
-import Prose from "@/components/Prose";
-import { CONTACT, SITE } from "@/components/site";
-import { checkedOn, pricedModels, snapshot } from "@/lib/data";
-
-const FORM = "https://formspree.io/f/mqpqjvqe";
-const FEED = `${SITE}/api/v1/prices.json`;
+import { Header, Footer, CONTACT, SITE } from "@/components/site";
+import ApiKeyForm from "@/components/ApiKeyForm";
+import { checkedOn, pricedModels, routesFor, snapshot } from "@/lib/data";
+import { perM } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Free AI API price data API | CostPerToken",
-  description: "One JSON file with every provider's price for 1,600+ AI models, refreshed daily. Free, no key needed. Built for routers and tools that pick the cheapest provider.",
+  title: "Free LLM price API: every provider's price as JSON | CostPerToken",
+  description: "One JSON call returns every provider's price for 1,600+ AI models, refreshed daily. Free API key in seconds, or no key at all. Built for routers and agents that pick the cheapest provider.",
   alternates: { canonical: "/api" },
+  openGraph: { title: "Free LLM price API | CostPerToken", description: "Every provider's price for 1,600+ AI models as one JSON call. Free.", url: "/api", images: ["/share.jpg"] },
 };
 
-export default function ApiDocs() {
+const FIELDS = [
+  ["input · output", "Price per 1M tokens, in US dollars."],
+  ["cacheRead · cacheWrite", "The cached-input prices, or null when the provider has no cache pricing."],
+  ["batchInput · batchOutput", "The provider's own batch prices, or null when it lists none."],
+  ["key", "One name per model, however each provider spells it. Same as the model page at /models/<key>."],
+  ["quantization · context", "The number format the host runs (fp8, fp4…) and the context window in tokens."],
+  ["source", "Where the price came from: openrouter or litellm. Fetched daily at 06:00 UTC."],
+];
+
+export default function ApiPage() {
   const s = snapshot();
+  const models = pricedModels().length;
   const offers = s.offers.filter((o) => o.input != null && o.output != null).length;
-  // A real entry trimmed to one offer, so the example can never drift from the feed.
-  const o = s.offers.find((x) => x.model === "deepseek-v4-1-flash" && x.input != null && x.output != null)!;
+  // The hero window shows a real slice of today's feed: the cheapest three hosts of the model with the most hosts.
+  const demo = pricedModels().map((m) => ({ m, r: routesFor(m.key) })).sort((a, b) => b.r.length - a.r.length)[0];
+  const rows = demo.r.slice(0, 4);
+  // A real entry trimmed to one offer, so the sample below can never drift from the feed.
+  const o = rows[0];
   const sample = JSON.stringify({
     version: 1, checkedAt: s.checkedAt, units: "USD per 1M tokens",
-    models: [{ key: o.model, name: "DeepSeek V4.1 Flash", url: `${SITE}/models/${o.model}`, offers: [{
+    models: [{ key: demo.m.key, name: demo.m.name, url: `${SITE}/models/${demo.m.key}`, offers: [{
       provider: o.provider, providerName: o.providerName, region: o.region, quantization: o.quantization, context: o.context,
       input: o.input, output: o.output, cacheRead: o.cacheRead, cacheWrite: o.cacheWrite, batchInput: o.batchInput, batchOutput: o.batchOutput, source: o.source,
-    }] }, "…"],
+    }, "…"] }, "…"],
   }, null, 2);
+
   return (
-    <Prose title="Price data API" updated={checkedOn()}>
-      <p>Every price on this site as one JSON file: {pricedModels().length.toLocaleString("en")} models, {offers.toLocaleString("en")} provider offers, refreshed every day at 06:00 UTC. It&rsquo;s free and needs no key. It&rsquo;s built for routers, agents and tools that pick the cheapest provider automatically.</p>
+    <>
+      <Header current="/api" />
+      <main id="top">
+        <section className="hero hero--collage api-hero" data-enter="" aria-labelledby="api-h">
+          <div className="wrap"><div className="hero-text grid hero__grid">
+            <div className="hero__text span-5">
+              <p className="hero__notice">Free · refreshed daily at 06:00 UTC</p>
+              <h1 id="api-h">Every LLM API price, in one JSON call</h1>
+              <p className="hero__lead">{models.toLocaleString("en")} models and {offers.toLocaleString("en")} provider prices, matched across naming schemes. Built for routers and agents that pick the cheapest provider on their own.</p>
+              <div className="btn-row">
+                <a className="btn btn--primary" href="#key">Get a free API key</a>
+                <a className="btn btn--secondary" href="/api/v1/prices.json">Open the JSON</a>
+              </div>
+              <p className="hero__proof">Prices checked {checkedOn()}. No key needed for the open file.</p>
+            </div>
+            <div className="hero__art span-6 start-7" aria-hidden="true">
+              <div className="ly-piece ly-piece--main d-win">
+                <div className="d-win__bar"><span className="d-win__dots"><i /><i /><i /></span><span>GET /api/v1/prices · 200 OK</span></div>
+                <div className="d-win__body">
+                  <div className="d-main">
+                    <div className="d-main__head"><span className="d-title">{demo.m.name}</span><span className="cpt-sorted">{demo.r.length} offers</span></div>
+                    <pre className="api-json"><code>{rows.map((r) => `{ "providerName": "${r.providerName}",\n  "input": ${r.input}, "output": ${r.output},\n  "cacheRead": ${r.cacheRead} }`).join(",\n")}</code></pre>
+                  </div>
+                </div>
+              </div>
+              <div className="ly-piece ly-piece--note d-card">
+                <div className="d-card__row"><span className="d-title-sm">One request</span><span className="d-chip">Daily</span></div>
+                <div className="d-note__line"><i>1</i><span><b>{models.toLocaleString("en")}</b> models</span></div>
+                <div className="d-note__line"><i>2</i><span><b>{offers.toLocaleString("en")}</b> prices, input from {perM(rows[0].input)}</span></div>
+                <div className="d-note__line"><i>3</i><span><b>{s.providers.length}</b> providers, one name per model</span></div>
+              </div>
+            </div>
+          </div></div>
+        </section>
 
-      <h2>Get the prices</h2>
-      <pre className="prose__code"><code>{`curl ${FEED}`}</code></pre>
-      <p>One request returns everything. Cache it and fetch it again once a day; the file only changes when prices are checked. The <code>checkedAt</code> field tells you when that was.</p>
+        <section className="section" id="key" aria-labelledby="key-h">
+          <div className="wrap">
+            <div className="grid grid--top">
+              <div className="span-5 stack-4">
+                <h2 id="key-h">Get a free API key</h2>
+                <p>Your key arrives on this page in a second. Send it as <code>?key=</code> or an <code>Authorization: Bearer</code> header.</p>
+                <ul className="api-list">
+                  <li>Free for any use, including commercial tools. A link back is appreciated.</li>
+                  <li>Fetch once a day; the prices change once a day.</li>
+                  <li>Prices are copied from public sources and can be wrong. Check the provider before you bill on one.</li>
+                </ul>
+              </div>
+              <div className="span-6 start-7 api-card">
+                <ApiKeyForm site={SITE} />
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <h2>What&rsquo;s in it</h2>
-      <pre className="prose__code"><code>{sample}</code></pre>
-      <ul>
-        <li><code>input</code>, <code>output</code>: price per 1M tokens in US dollars.</li>
-        <li><code>cacheRead</code>, <code>cacheWrite</code>: the price for cached input tokens, or <code>null</code> when the provider has no cache pricing.</li>
-        <li><code>batchInput</code>, <code>batchOutput</code>: the provider&rsquo;s batch prices, or <code>null</code> when it lists none.</li>
-        <li><code>key</code>: the same model under one name, however each provider spells it. It matches the model page at <code>/models/&lt;key&gt;</code>.</li>
-        <li><code>source</code>: where the price came from: <code>openrouter</code> (OpenRouter&rsquo;s model API) or <code>litellm</code> (LiteLLM&rsquo;s public price list).</li>
-      </ul>
+        <section className="section" id="fields" aria-labelledby="fields-h">
+          <div className="wrap">
+            <div className="grid grid--top">
+              <div className="span-5 stack-4">
+                <h2 id="fields-h">What each price holds</h2>
+                <dl className="api-fields">
+                  {FIELDS.map(([k, d]) => <div key={k}><dt><code>{k}</code></dt><dd>{d}</dd></div>)}
+                </dl>
+              </div>
+              <div className="span-6 start-7 api-sample">
+                <div className="api-sample__bar">GET /api/v1/prices.json</div>
+                <pre className="api-sample__pre"><code>{sample}</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
 
-      <h2>Using it</h2>
-      <ul>
-        <li>Free for any use, including commercial tools. A link back to CostPerToken is appreciated.</li>
-        <li>Prices are copied from public sources and can be wrong or out of date. Check the provider&rsquo;s own page before you rely on a price for billing.</li>
-        <li>There&rsquo;s no uptime guarantee yet. Version 1&rsquo;s field names won&rsquo;t change; anything that breaks them becomes version 2 at a new address.</li>
-      </ul>
-
-      <h2>Tell us what you&rsquo;re building</h2>
-      <p>Leave your email and we&rsquo;ll tell you before anything about the API changes. Tell us what else you need, like uptime, latency or price history per provider, and that&rsquo;s what we build next.</p>
-      <form className="form" action={FORM} method="post" data-endpoint={FORM} data-sent="Thanks. We'll email you before the API changes." noValidate>
-        <input type="hidden" name="_subject" value="New CostPerToken API user" />
-        {/* Formspree drops any submission that fills this hidden field (bots do). */}
-        <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="cpt-trap" />
-        <div className="field"><label htmlFor="api-email">Email</label>
-          <input id="api-email" name="email" type="email" autoComplete="email" inputMode="email" required aria-describedby="api-email-err" />
-          <p className="field__error" id="api-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
-        <div className="field"><label htmlFor="api-use">What are you building? (optional)</label>
-          <input id="api-use" name="building" type="text" autoComplete="off" /></div>
-        <div className="btn-row"><button className="btn btn--primary" type="submit">Get API updates</button></div>
-        <p className="form__status" role="status" data-form-status="" />
-        <p className="t-small">Used only for API news. See <a href="/privacy">Privacy</a>. Questions: <a href={`mailto:${CONTACT}?subject=CostPerToken%20API`}>{CONTACT}</a>.</p>
-      </form>
-    </Prose>
+      <Footer close={
+        <div className="closing__cta close--type">
+          <div className="section-head">
+            <h2 id="close-h">Need uptime, latency or price history?</h2>
+            <p className="t-small muted">Tell us what your router needs next: <a href={`mailto:${CONTACT}?subject=CostPerToken%20API`}>{CONTACT}</a></p>
+          </div>
+          <a className="btn btn--primary btn--xl btn--wide" href="#key">Get a free API key</a>
+        </div>
+      } />
+    </>
   );
 }

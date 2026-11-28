@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export: the landing page is plain HTML plus the taste-skill kit in public/assets.
-  output: "export",
+  // Pages are still prerendered at build; only the API key routes (src/app/api/v1/keys, /prices) run on the server.
 };
 
 export default nextConfig;
