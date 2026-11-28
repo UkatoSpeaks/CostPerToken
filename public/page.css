@@ -277,7 +277,7 @@ input { caret-color: #1f2de6; }
 
 /* ---------- reading pages (/privacy, /terms) ---------- */
 .prose { padding-top: calc(var(--nav) + var(--s-8)); }
-.prose__body { max-width: 68ch; }
+.prose__body { max-width: 68ch; min-width: 0; }
 .prose__body h1 { font-size: var(--t-h2); margin: 0; }
 .prose__updated { margin: var(--s-3) 0 var(--s-7); font-size: 14px; color: var(--muted); }
 .prose__body h2 { font-size: var(--t-h3); margin: var(--s-8) 0 var(--s-3); }
@@ -286,6 +286,8 @@ input { caret-color: #1f2de6; }
 .prose__body p { margin: 0 0 var(--s-4); }
 .prose__body ul { margin: 0 0 var(--s-4); padding-left: 1.2em; }
 .prose__body a { color: var(--action); text-underline-offset: 3px; }
+.prose__code { max-width: 100%; margin: 0 0 var(--s-4); padding: var(--s-4); overflow-x: auto; font: 400 14px/1.5 var(--font-mono, monospace); background: var(--card-bg); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.prose__body code { font-family: var(--font-mono, monospace); font-size: 0.9em; }
 .footer__legal a { color: inherit; }
 .prose__body ul { list-style: disc; }
 .prose__body li::marker { color: var(--muted); }

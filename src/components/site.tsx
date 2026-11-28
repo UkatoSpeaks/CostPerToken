@@ -50,7 +50,7 @@ export function Footer({ close }: { close?: ReactNode }) {
               <p className="footer__lede">LLM API prices, ranked by your monthly bill.</p>
             </div>
             <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="/calculator">Calculator</a></li><li><a href="/models">Models</a></li><li><a href="/#alerts">Alerts</a></li></ul></div>
-            <div className="span-2 footer__col"><h3>Data</h3><ul><li><a href="/#sources">Sources</a></li><li><a href="/#providers">Providers</a></li></ul></div>
+            <div className="span-2 footer__col"><h3>Data</h3><ul><li><a href="/#sources">Sources</a></li><li><a href="/#providers">Providers</a></li><li><a href="/api">Price API</a></li></ul></div>
             <div className="span-2 footer__col"><h3>Help</h3><ul><li><a href="/#questions">Questions</a></li></ul></div>
           </div>
           <div className="footer__legal">

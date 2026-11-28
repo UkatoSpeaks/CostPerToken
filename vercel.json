@@ -4,6 +4,10 @@
   ],
   "headers": [
     {
+      "source": "/api/v1/(.*)",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },

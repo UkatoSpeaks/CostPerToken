@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/calculator", 0.9, "weekly"),
     page("/models", 0.9, "daily"),
     ...pricedModels().map((m) => page(`/models/${m.key}`, 0.7, "weekly")),
+    page("/api", 0.6, "weekly"),
     page("/privacy", 0.2, "yearly"),
     page("/terms", 0.2, "yearly"),
   ];
