@@ -18,6 +18,7 @@ Roles only, no names: this repo is public.
 | Week | Visitors | Page views | Bounce | Top sources | Notes |
 |---|---|---|---|---|---|
 | Launch, to 28 Nov 2026 | 47 | 65 | 81% | Hacker News 18, Reddit 4, LinkedIn 1, Google 1 | 46 saw the homepage, 7 opened the calculator, 3 the models list. Few went past the homepage, so we added homepage hooks (live price-gap line, model finder, gap cards, clickable live window). |
+| Last 7 days, to 28 Nov 2026 (day 2) | 143 | 373 | 70% | Hacker News 20, Reddit 10 (web and app), Google 2, LinkedIn 1, Facebook 1 | After the homepage hooks: pages per visit 1.4 to 2.6, bounce 81% to 70%. Calculator 12, models list 9, plus visits to unlinked model pages (Claude Sonnet 4.6, Command A Plus, Cogito Qwen 14B), so people search and explore. 59% Linux suggests some bots or crawlers. Desktop 84%; US 74%, India 13%. |
 
 ## Patterns so far
 
