@@ -84,3 +84,20 @@ export function modelName(key: string): string {
     .map((w) => WORDS[w] ?? (/^\d+(\.\d+)?[bmke]$/.test(w) ? w.toUpperCase() : /^v\d/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
     .join(" ");
 }
+
+/**
+ * The model name to send to the provider's own API, from a LiteLLM key; null when the key is not one.
+ * "deepinfra/deepseek-ai/DeepSeek-V3" → "deepseek-ai/DeepSeek-V3"; "bedrock/us-east-1/anthropic.claude-v2" → "anthropic.claude-v2".
+ */
+export const AZURE_REGION = /^(us|eu|us-gov|global|apac)$/;
+
+export function providerModelId(key: string, litellmProvider: string): string | null {
+  const [first, ...rest] = key.split("/");
+  if (!rest.length) return key; // "gpt-4o", "us.anthropic.claude-…": already the API name
+  const family = (s: string) => s.replace(/-/g, "_");
+  if (!first || !family(litellmProvider).startsWith(family(first))) return null; // e.g. OpenAI image tiers "low/1024-x-1024/…"
+  if (first === "bedrock") return rest.at(-1)!; // Bedrock puts region and commitment before the id
+  // LiteLLM prices Azure per region and deployment type in the path; the model name is what follows
+  if (first === "azure" && rest.length > 1 && (AZURE_REGION.test(rest[0]) || /^(global-)?standard$/.test(rest[0]))) rest.shift();
+  return rest.join("/");
+}

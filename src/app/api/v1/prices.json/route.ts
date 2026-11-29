@@ -24,7 +24,7 @@ export function GET() {
       offers: byModel.get(m.key)!.map((o) => ({
         provider: o.provider, providerName: o.providerName, region: o.region, quantization: o.quantization, context: o.context,
         input: o.input, output: o.output, cacheRead: o.cacheRead, cacheWrite: o.cacheWrite, batchInput: o.batchInput, batchOutput: o.batchOutput,
-        source: o.source,
+        source: o.source, openrouterId: o.openrouterId, openrouterProvider: o.openrouterProvider, providerModelId: o.providerModelId,
       })),
     })),
   });

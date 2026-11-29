@@ -10,6 +10,7 @@ export type Offer = {
   batchInput: number | null; batchOutput: number | null;
   perImage: number | null; perSecond: number | null; perRequest: number | null;
   source: "openrouter" | "litellm"; sourceUrl: string;
+  openrouterId: string | null; openrouterProvider: string | null; providerModelId: string | null;
 };
 export type Model = { key: string; name: string; vendor: string; context: number | null; modalities: string[]; sourceIds: string[] };
 type Snapshot = { checkedAt: string; models: Model[]; offers: Offer[]; providers: { id: string; name: string }[] };

@@ -15,8 +15,10 @@ const FIELDS = [
   ["input · output", "Price per 1M tokens, in US dollars."],
   ["cacheRead · cacheWrite", "The cached-input prices, or null when the provider has no cache pricing."],
   ["batchInput · batchOutput", "The provider's own batch prices, or null when it lists none."],
-  ["key", "One name per model, however each provider spells it. Same as the model page at /models/<key>."],
+  ["key", "One name per model, however each provider spells it. Same as the model page at /models/<key>. Keys are kept stable; if one ever has to change, API key holders hear first."],
   ["quantization · context", "The number format the host runs (fp8, fp4…) and the context window in tokens."],
+  ["providerModelId", "The model name the provider's own API expects, like deepseek-ai/DeepSeek-V3 at DeepInfra. Null when we don't know it."],
+  ["openrouterId · openrouterProvider", "To call this exact host through OpenRouter: send openrouterId as the model and openrouterProvider in provider.order."],
   ["source", "Where the price came from: openrouter or litellm. Fetched daily at 06:00 UTC."],
 ];
 
@@ -28,12 +30,14 @@ export default function ApiPage() {
   const demo = pricedModels().map((m) => ({ m, r: routesFor(m.key) })).sort((a, b) => b.r.length - a.r.length)[0];
   const rows = demo.r.slice(0, 4);
   // A real entry trimmed to one offer, so the sample below can never drift from the feed.
-  const o = rows[0];
+  // Prefer a route that shows both ways to call it.
+  const o = demo.r.find((r) => r.providerModelId && r.openrouterId) ?? rows[0];
   const sample = JSON.stringify({
     version: 1, checkedAt: s.checkedAt, units: "USD per 1M tokens",
     models: [{ key: demo.m.key, name: demo.m.name, url: `${SITE}/models/${demo.m.key}`, offers: [{
       provider: o.provider, providerName: o.providerName, region: o.region, quantization: o.quantization, context: o.context,
       input: o.input, output: o.output, cacheRead: o.cacheRead, cacheWrite: o.cacheWrite, batchInput: o.batchInput, batchOutput: o.batchOutput, source: o.source,
+      openrouterId: o.openrouterId, openrouterProvider: o.openrouterProvider, providerModelId: o.providerModelId,
     }, "…"] }, "…"],
   }, null, 2);
 

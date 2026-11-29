@@ -3,7 +3,7 @@
  * Run: pnpm snapshot. Every offer keeps its source URL; a missing price stays null, never 0.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { modelKey, modelName, providerKey, providerName, NOT_AN_API } from "../src/lib/normalize";
+import { modelKey, modelName, providerKey, providerName, providerModelId, AZURE_REGION, NOT_AN_API } from "../src/lib/normalize";
 
 const OR_MODELS = "https://openrouter.ai/api/v1/models";
 const LITELLM = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json";
@@ -20,6 +20,8 @@ export type Offer = {
   // other units, USD
   perImage: number | null; perSecond: number | null; perRequest: number | null;
   source: "openrouter" | "litellm"; sourceUrl: string;
+  // How a router calls this route: through OpenRouter (model id + provider routing tag), or the provider's own API.
+  openrouterId: string | null; openrouterProvider: string | null; providerModelId: string | null;
 };
 type Model = { key: string; name: string; vendor: string; context: number | null; modalities: string[]; sourceIds: string[] };
 
@@ -74,6 +76,7 @@ await pool(orModels, 6, async (m) => {
       input: perM(p.prompt), output: perM(p.completion), cacheRead: perM(p.input_cache_read), cacheWrite: perM(p.input_cache_write),
       batchInput: null, batchOutput: null, perImage: usd(p.image) || null, perSecond: null, perRequest: usd(p.request) || null,
       source: "openrouter", sourceUrl: url,
+      openrouterId: m.id, openrouterProvider: e.tag ?? null, providerModelId: null,
     });
   }
 });
@@ -105,18 +108,23 @@ for (const [id, e] of Object.entries(ll)) {
   if (e.deprecation_date && e.deprecation_date < today) { skippedDeprecated++; continue; }
   const offer: Offer = {
     model: modelKey(id), provider: providerKey(e.litellm_provider), providerName: e.litellm_provider,
-    region: id.match(/^(us|eu|apac|ap|au|jp|ca|global)\./)?.[1] ?? id.match(/^bedrock\/([a-z]{2}-[a-z]+-\d)\//)?.[1] ?? null,
+    region: id.match(/^(us|eu|apac|ap|au|jp|ca|global)\./)?.[1] ?? id.match(/^bedrock\/([a-z]{2}-[a-z]+-\d)\//)?.[1]
+      ?? (id.startsWith("azure/") && AZURE_REGION.test(id.split("/")[1]) && id.split("/").length > 2 ? id.split("/")[1] : null),
     quantization: null, mode: CHAT_MODES.has(e.mode ?? "chat") ? "chat" : e.mode, context: e.max_input_tokens ?? null,
     input: perM(e.input_cost_per_token), output: perM(e.output_cost_per_token),
     cacheRead: perM(e.cache_read_input_token_cost), cacheWrite: perM(e.cache_creation_input_token_cost),
     batchInput: perM(e.input_cost_per_token_batches), batchOutput: perM(e.output_cost_per_token_batches),
     perImage: usd(e.output_cost_per_image ?? e.input_cost_per_image), perSecond: usd(e.output_cost_per_second ?? e.input_cost_per_second),
     perRequest: usd(e.input_cost_per_request), source: "litellm", sourceUrl: LITELLM_PAGE,
+    openrouterId: null, openrouterProvider: null, providerModelId: providerModelId(id, e.litellm_provider),
   };
   if (NOT_AN_API.has(offer.provider)) continue;
   if ([offer.input, offer.output, offer.perImage, offer.perSecond, offer.perRequest].every((x) => x == null)) continue; // unpriced
   if (routed.has(`${offer.model}|${offer.provider}`)) { // OpenRouter already has this route, with quantization
     skippedRouted++;
+    // The same route on OpenRouter gains the provider's own model name, so a router can also call it directly.
+    // Only at the same prices: one model key can cover several dated versions, each with its own name and price.
+    for (const o of offers) if (o.model === offer.model && o.provider === offer.provider && o.providerModelId == null && o.input === offer.input && o.output === offer.output) o.providerModelId = offer.providerModelId;
     if (offer.batchInput != null) for (const o of offers) if (o.model === offer.model && o.provider === offer.provider && o.batchInput == null && o.input === offer.input) { o.batchInput = offer.batchInput; o.batchOutput = offer.batchOutput; }
     continue;
   }
@@ -131,7 +139,7 @@ for (const o of offers) o.providerName = providers.get(o.provider)!;
 
 // 3. Drop exact duplicate rows (one host listed twice at the same prices), then models with no offer left.
 const seen = new Set<string>();
-const unique = offers.filter((o) => { const k = JSON.stringify({ ...o, sourceUrl: "" }); return !seen.has(k) && !!seen.add(k); });
+const unique = offers.filter((o) => { const k = JSON.stringify({ ...o, sourceUrl: "", openrouterId: "", openrouterProvider: "", providerModelId: "" }); return !seen.has(k) && !!seen.add(k); });
 const dupes = offers.length - unique.length;
 offers.splice(0, offers.length, ...unique);
 const priced = new Set(offers.map((o) => o.model));
@@ -173,5 +181,6 @@ console.log(`models ${out.models.length} (token-priced ${tokenModels.size}), pro
 console.log(`openrouter routes ${offers.filter((o) => o.source === "openrouter").length} (${failed} models failed), litellm offers ${offers.filter((o) => o.source === "litellm").length}`);
 console.log(`skipped: ${skippedDeprecated} deprecated, ${skippedRouted} already routed via OpenRouter, ${dupes} exact duplicates`);
 console.log(`batch rates attached from OpenRouter :batch models: ${batchFolded}; routes with a batch rate: ${offers.filter((o) => o.batchInput != null).length}`);
+console.log(`routes with a provider model id: ${offers.filter((o) => o.providerModelId).length}, with an OpenRouter route: ${offers.filter((o) => o.openrouterId).length}`);
 console.log(`free (both input and output $0): ${offers.filter((o) => o.input === 0 && o.output === 0).length}`);
 console.log(`vs tokenpricing.co: 724 models, 273 providers`);

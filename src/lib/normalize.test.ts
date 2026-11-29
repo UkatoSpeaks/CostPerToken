@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { modelKey, providerKey, providerName, modelName } from "./normalize";
+import { modelKey, providerKey, providerName, modelName, providerModelId } from "./normalize";
 
 test("one key for a model across OpenRouter, Bedrock and Azure", () => {
   for (const raw of ["anthropic/claude-opus-5.5", "us.anthropic.claude-opus-5-5", "global.anthropic.claude-opus-5-5", "azure_ai/claude-opus-5-5", "claude-opus-5-5"])
@@ -63,4 +63,17 @@ test("readable names for LiteLLM-only models", () => {
 test("Vertex's @default and dated tags are the same model", () => {
   assert.equal(modelKey("vertex_ai/claude-haiku-5-5@default"), "claude-haiku-5-5");
   assert.equal(modelKey("claude-opus-5-5@20260921"), "claude-opus-5-5");
+});
+
+test("providerModelId gives the name each provider's own API expects", () => {
+  assert.equal(providerModelId("deepinfra/deepseek-ai/DeepSeek-V3", "deepinfra"), "deepseek-ai/DeepSeek-V3");
+  assert.equal(providerModelId("gpt-4o", "openai"), "gpt-4o");
+  assert.equal(providerModelId("us.anthropic.claude-opus-5-5", "bedrock_converse"), "us.anthropic.claude-opus-5-5");
+  assert.equal(providerModelId("bedrock/us-east-1/anthropic.claude-v2", "bedrock"), "anthropic.claude-v2");
+  assert.equal(providerModelId("bedrock/*/1-month-commitment/cohere.command-text-v14", "bedrock"), "cohere.command-text-v14");
+  assert.equal(providerModelId("vertex_ai/claude-3-5-haiku", "vertex_ai-anthropic_models"), "claude-3-5-haiku");
+  assert.equal(providerModelId("amazon-nova/nova-micro-v1", "amazon_nova"), "nova-micro-v1");
+  assert.equal(providerModelId("azure/eu/gpt-4o-2024-08-06", "azure"), "gpt-4o-2024-08-06");
+  assert.equal(providerModelId("azure/global-standard/gpt-4o-2024-08-06", "azure"), "gpt-4o-2024-08-06");
+  assert.equal(providerModelId("low/1024-x-1024/gpt-image-1.5", "openai"), null);
 });
