@@ -50,6 +50,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href="/page.css" />
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.dataset.tone=t}catch(e){}" }} />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)" }} />
+        <script dangerouslySetInnerHTML={{ __html: "window.whosentem=window.whosentem||function(){(whosentem.q=whosentem.q||[]).push(arguments)}" }} />
+        <script async src="https://whosentem.vercel.app/w.js" data-site="14c848c38988463584abe4187783a430" />
         <script src="/assets/backgrounds/backgrounds.js" />
         <link rel="modulepreload" href="/assets/moments/moments.js" />
         <link rel="modulepreload" href="/assets/moments/lib.js" />
